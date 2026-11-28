@@ -71,6 +71,21 @@ export function loadManifest() {
  */
 export const KNOWLEDGE_MAPS = 'תרשימי ידע';
 
+/** The unit that holds the questions that came up in past exams; the subject page gives it its own tab. */
+export const PAST_EXAMS_UNIT = 'שאלות שהופיעו בעבר';
+
+/**
+ * Which tab of the subject page a catalog tool belongs to, by the page it links to:
+ * drug cards, concept cards, games, or "tools" for anything else.
+ */
+export function toolTab(tool) {
+  const page = String(tool?.href ?? '').split(/[?#]/)[0];
+  if (page === 'drugs.html') return 'drugs';
+  if (page === 'concepts.html') return 'cards';
+  if (page === 'memory.html') return 'games';
+  return 'tools';
+}
+
 /** How many videos and artifacts a subject has in the media manifest (0 when it has none), maps aside. */
 export function mediaCount(media, subjectId) {
   return (media?.subjects?.[subjectId]?.groups ?? [])

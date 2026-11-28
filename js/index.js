@@ -1,9 +1,10 @@
 // Home page. Without ?subject= it lists the subjects to choose from; with ?subject=<id> it shows
-// that subject: mixed practice, the printable exam, its summaries and videos, then its quizzes and knowledge maps in tabs.
+// that subject, in tabs: quizzes (with mixed practice and the printable exam), past exams, summaries,
+// videos, knowledge maps, cards, drug cards, games and other tools: whichever the subject has.
 import { isValidQuizId, mixedQuizId, progressInfo, sessionStyle, starredQuizId } from './core.js';
-import { findSubject, knowledgeMaps, loadManifest, loadMedia, mediaCount, subjectPaths, subjectQuizzes, subjectStats, unitAnchor } from './catalog.js';
+import { KNOWLEDGE_MAPS, PAST_EXAMS_UNIT, findSubject, knowledgeMaps, loadManifest, loadMedia, mediaCount, mediaTopicPath, subjectPaths, subjectQuizzes, subjectStats, toolTab, unitAnchor } from './catalog.js';
 import { keys, load, loadStars } from './storage.js';
-import { summariesFor } from './summary-list.js';
+import { summariesFor, summaryFile } from './summary-list.js';
 
 const SITE_TITLE = 'תרגול למבחנים בסיעוד';
 const $ = (id) => document.getElementById(id);
@@ -111,37 +112,6 @@ function renderQuiz(entry) {
   );
 }
 
-/** The summaries, the videos and the subject's own tools: whichever this subject has. */
-function renderTools(subject, media) {
-  const paths = subjectPaths(subject.id);
-  const summaryCount = summariesFor(subject.id).length;
-  const videoCount = mediaCount(media, subject.id);
-  const items = [];
-  if (summaryCount > 0) {
-    items.push(card(paths.summaries, 'tool-card', 'סיכומים קצרים',
-      el('p', 'muted', `${summaryCount} סיכומים מרוכזים, להדפסה או לשמירה כ‑PDF.`)));
-  }
-  if (videoCount > 0) {
-    items.push(card(paths.media, 'tool-card', 'סרטוני הסבר קצרים',
-      el('p', 'muted', `סרטון וחומרי עזר לכל תת‑נושא · ${videoCount} פריטים.`)));
-  }
-  // The subject's own tools from the catalog, e.g. the drug cards.
-  for (const tool of subject.tools ?? []) {
-    items.push(card(tool.href, 'tool-card', tool.title, tool.description ? el('p', 'muted', tool.description) : null));
-  }
-  // Tools the subject plans but has not built yet: shown with their status, not as links.
-  for (const tool of subject.upcoming ?? []) {
-    const box = el('div', 'quiz-card tool-card is-soon');
-    box.append(el('h3', 'card-title', tool.title), el('p', 'meta', tool.status));
-    items.push(box);
-  }
-  if (items.length === 0) return null;
-  const list = el('ul', 'quiz-list tool-list');
-  list.setAttribute('aria-label', 'כלים');
-  list.append(...items);
-  return list;
-}
-
 /**
  * "מבחן סיכום אישי" for a unit with two or more quizzes: the subject's mixed practice opened with
  * only this unit chosen, so its quizzes are pooled and sampled per topic.
@@ -193,19 +163,69 @@ function renderExamTools(subject) {
   return list;
 }
 
+/** Cards in a list, or null when there are none. */
+function cardList(items, label) {
+  if (items.length === 0) return null;
+  const list = el('ul', 'quiz-list tool-list');
+  list.setAttribute('aria-label', label);
+  list.append(...items);
+  return list;
+}
+
+const nonNull = (nodes) => nodes.filter(Boolean);
+const isPast = (unit) => unit.name === PAST_EXAMS_UNIT;
+const hasQuizzes = (unit) => unit.quizzes.some((q) => isValidQuizId(q.id));
+
 /** The quizzes tab: the exam tools, quizzes placed directly on the subject, then each unit. */
 function renderQuizzesPanel(subject) {
-  const nodes = [];
-  const examTools = renderExamTools(subject);
-  if (examTools) nodes.push(examTools);
   const own = subject.quizzes.filter((q) => isValidQuizId(q.id));
-  if (own.length > 0) {
-    const list = el('ul', 'quiz-list');
-    list.append(...own.map(renderQuiz));
-    nodes.push(list);
-  }
-  nodes.push(...subject.units.map((unit, i) => renderUnit(subject, unit, i)));
-  return nodes;
+  const ownList = own.length > 0 ? el('ul', 'quiz-list') : null;
+  ownList?.append(...own.map(renderQuiz));
+  return nonNull([
+    renderExamTools(subject),
+    ownList,
+    ...subject.units.map((unit, i) => (isPast(unit) ? null : renderUnit(subject, unit, i))),
+  ]);
+}
+
+/** The past-exam questions' own tab. */
+function renderPastPanel(subject) {
+  return subject.units.map((unit, i) => (isPast(unit) && hasQuizzes(unit) ? renderUnit(subject, unit, i) : null)).filter(Boolean);
+}
+
+/** One card per summary, then the hub and the combined PDF. */
+function renderSummariesPanel(subject) {
+  const paths = subjectPaths(subject.id);
+  const entries = summariesFor(subject.id);
+  const links = entries.map((e) => card(`summaries/${summaryFile(e.id)}`, '', e.title, e.blurb ? el('p', 'muted', e.blurb) : null));
+  const actions = el('div', 'actions');
+  const hub = el('a', 'button secondary', 'כל הסיכומים');
+  hub.href = paths.summaries;
+  const all = el('a', 'button secondary', 'כל הסיכומים בעמוד אחד (PDF)');
+  all.href = `summaries/all.html?subject=${encodeURIComponent(subject.id)}`;
+  actions.append(hub, all);
+  return nonNull([cardList(links, 'סיכומים'), actions]);
+}
+
+/** Videos: a card per topic, plus one for the files that sit directly on the subject. */
+function renderVideosPanel(subject, media) {
+  const paths = subjectPaths(subject.id);
+  const groups = (media?.subjects?.[subject.id]?.groups ?? []).filter((g) => g.name !== KNOWLEDGE_MAPS);
+  const items = groups.map((g) => card(g.name === '' ? paths.media : mediaTopicPath(subject.id, g.name), '',
+    g.name === '' ? 'כללי' : g.name, el('p', 'meta', `${g.items.length} פריטים`)));
+  return nonNull([cardList(items, 'סרטונים')]);
+}
+
+/** A catalog tool as a card. */
+const toolCard = (tool) => card(tool.href, 'tool-card', tool.title, tool.description ? el('p', 'muted', tool.description) : null);
+
+/** Tools the subject plans but has not built yet: shown with their status, not as links. */
+function soonCards(subject) {
+  return (subject.upcoming ?? []).map((tool) => {
+    const box = el('li', 'quiz-card tool-card is-soon');
+    box.append(el('h3', 'card-title', tool.title), el('p', 'meta', tool.status));
+    return box;
+  });
 }
 
 /** A knowledge map: open the interactive page, or download the PDF. Either may be missing. */
@@ -241,16 +261,31 @@ function renderMapsPanel(maps) {
   return [list];
 }
 
+/** The subject's tabs, in display order; a tab with nothing in it is left out. */
+function tabDefs(subject, media) {
+  const maps = knowledgeMaps(media, subject.id);
+  const toolsIn = (tab) => (subject.tools ?? []).filter((t) => toolTab(t) === tab).map(toolCard);
+  const cards = (tab, label) => nonNull([cardList(toolsIn(tab), label)]);
+  return [
+    { id: 'quizzes', label: 'מבחנים', nodes: renderQuizzesPanel(subject) },
+    { id: 'past', label: 'הופיעו בעבר', nodes: renderPastPanel(subject) },
+    { id: 'summaries', label: 'סיכומים', nodes: renderSummariesPanel(subject) },
+    { id: 'videos', label: 'סרטונים', nodes: renderVideosPanel(subject, media) },
+    { id: 'maps', label: 'תרשימי ידע', nodes: maps.length > 0 ? renderMapsPanel(maps) : [] },
+    { id: 'cards', label: 'כרטיסיות', nodes: cards('cards', 'כרטיסיות') },
+    { id: 'drugs', label: 'כרטיסיות תרופות', nodes: cards('drugs', 'כרטיסיות תרופות') },
+    { id: 'games', label: 'משחקים', nodes: cards('games', 'משחקים') },
+    { id: 'tools', label: 'כלים', nodes: nonNull([cardList([...toolsIn('tools'), ...soonCards(subject)], 'כלים')]) },
+  ].filter((def) => def.nodes.length > 0 || def.id === 'quizzes');
+}
+
 /**
- * The subject's tabs: "מבחנים" always, "תרשימי ידע" when the subject has maps. Arrow keys move
- * between tabs (the usual tablist pattern). Returns the tab list and the panels.
+ * The subject's tabs as a tablist (arrow keys, Home and End move between them). The quizzes tab is
+ * always there and opens first, unless the URL hash points inside another panel (a unit link from
+ * the side menu, or the hash a chosen tab leaves behind). Returns the tab list and the panels.
  */
 function renderTabs(subject, media) {
-  const maps = knowledgeMaps(media, subject.id);
-  const defs = [
-    { id: 'quizzes', label: 'מבחנים', nodes: renderQuizzesPanel(subject) },
-    ...(maps.length > 0 ? [{ id: 'maps', label: 'תרשימי ידע', nodes: renderMapsPanel(maps) }] : []),
-  ];
+  const defs = tabDefs(subject, media);
   const tabList = el('div', 'tab-list');
   tabList.setAttribute('role', 'tablist');
   tabList.setAttribute('aria-label', 'תצוגות המקצוע');
@@ -279,19 +314,24 @@ function renderTabs(subject, media) {
     if (focus) tabs[index].focus();
   };
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(i, false));
+    tab.addEventListener('click', () => {
+      select(i, false);
+      // Keep the choice in the address, so going back to this page lands on the same tab.
+      history.replaceState(null, '', `#${panels[i].id}`);
+    });
     tab.addEventListener('keydown', (event) => {
-      // RTL: the tab to the right comes first, so ArrowRight goes back and ArrowLeft forward.
+      // RTL: the first tab is on the right, so ArrowRight goes back and ArrowLeft forward.
       const step = { ArrowLeft: 1, ArrowRight: -1 }[event.key];
       if (step === undefined && event.key !== 'Home' && event.key !== 'End') return;
       event.preventDefault();
       const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (i + step + tabs.length) % tabs.length;
       select(next, true);
+      history.replaceState(null, '', `#${panels[next].id}`);
     });
   });
   tabList.append(...tabs);
   select(0, false);
-  return [tabList, ...panels];
+  return { nodes: [tabList, ...panels], select: (index) => select(index, false), panels };
 }
 
 function renderSubject(subject, media) {
@@ -305,13 +345,16 @@ function renderSubject(subject, media) {
   } else {
     ui.lede.textContent = 'בחרו בוחן לפי נושא, או תרגול שמערבב כמה נושאים. ההתקדמות נשמרת בדפדפן.';
   }
-  const tools = renderTools(subject, media);
-  if (tools) nodes.push(tools);
-  nodes.push(...renderTabs(subject, media));
+  const tabs = renderTabs(subject, media);
+  nodes.push(...tabs.nodes);
   ui.content.replaceChildren(...nodes);
 
-  // The page is built after load, so jump to a unit (#unit-2, from the side menu) once it exists.
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  // The page is built after load: open the tab a hash points into (#unit-2 from the side menu,
+  // #maps-panel from a chosen tab), then jump to it.
+  const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  const index = tabs.panels.findIndex((panel) => panel.contains(target));
+  if (index > 0) tabs.select(index);
+  target?.scrollIntoView();
 }
 
 async function main() {

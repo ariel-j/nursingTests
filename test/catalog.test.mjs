@@ -11,6 +11,7 @@ import {
   subjectPaths,
   subjectQuizzes,
   subjectStats,
+  toolTab,
   unitAnchor,
 } from '../js/catalog.js';
 import { SUMMARIES, summariesFor } from '../js/summary-list.js';
@@ -111,4 +112,13 @@ test('knowledgeMaps pairs each map\'s page with its PDF; maps are not counted as
   assert.deepEqual(knowledgeMaps(media, 'other'), []);
   assert.deepEqual(knowledgeMaps(null, 'b'), []);
   assert.equal(mediaCount(media, 'b'), 1);
+});
+
+test('toolTab sorts catalog tools into the subject page tabs by the page they link to', () => {
+  const tab = (href) => toolTab({ href });
+  assert.equal(tab('drugs.html?subject=pharmacology'), 'drugs');
+  assert.equal(tab('concepts.html?subject=x&deck=circulars'), 'cards');
+  assert.equal(tab('memory.html'), 'games');
+  assert.equal(tab('tools/circulars.html'), 'tools');
+  assert.equal(toolTab({}), 'tools');
 });
