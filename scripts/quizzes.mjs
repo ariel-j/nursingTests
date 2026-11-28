@@ -117,7 +117,13 @@ function entry(q) {
   };
 }
 
-const byTitle = (a, b) => collator.compare(a.title, b.title) || a.id.localeCompare(b.id);
+// Quizzes with an `order` come first, by that number; the rest follow by title.
+const sorted = (quizzes) => quizzes
+  .slice()
+  .sort((a, b) => (a.order ?? Infinity) === (b.order ?? Infinity)
+    ? collator.compare(a.title, b.title) || a.id.localeCompare(b.id)
+    : (a.order ?? Infinity) < (b.order ?? Infinity) ? -1 : 1)
+  .map(entry);
 
 /**
  * The home page tree, in catalog order: subjects → units → quizzes (by title).
@@ -132,9 +138,9 @@ export function buildManifest(quizzes, catalog) {
         name: s.name,
         units: (s.units ?? []).map((unit) => ({
           name: unit,
-          quizzes: own.filter((q) => q.unit === unit).map(entry).sort(byTitle),
+          quizzes: sorted(own.filter((q) => q.unit === unit)),
         })),
-        quizzes: own.filter((q) => q.unit === undefined).map(entry).sort(byTitle),
+        quizzes: sorted(own.filter((q) => q.unit === undefined)),
         upcoming: (s.upcoming ?? []).map((t) => ({ title: t.title, status: t.status ?? 'בקרוב' })),
         tools: (s.tools ?? []).map((t) => ({ title: t.title, href: t.href, description: t.description ?? '' })),
       };

@@ -78,6 +78,14 @@ test('buildManifest builds a subject→unit tree in catalog order, titles numeri
   assert.equal(countQuizzes(manifest), 3);
 });
 
+test('buildManifest lists quizzes with an order first, then the rest by title', () => {
+  const a = { ...q('p-a', 'פרמקולוגיה', 'מבחן 1', ['א']), order: 2 };
+  const b = { ...q('p-b', 'פרמקולוגיה', 'סוכרת', ['א']), order: 1 };
+  const c = q('p-c', 'פרמקולוגיה', 'אנטיביוטיקה', ['א']);
+  const ids = buildManifest([a, c, b], catalog).subjects[1].quizzes.map((e) => e.id);
+  assert.deepEqual(ids, ['p-b', 'p-a', 'p-c']);
+});
+
 test('fromAuthoringFormat converts options and maps wrong explanations to notes', () => {
   const source = {
     id: 'src', subject: 'S', title: 'T',

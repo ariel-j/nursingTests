@@ -20,7 +20,7 @@ export const SESSION_STYLES = ['practice', 'exam'];
 export const STARRED_QUIZ_ID = '*starred';
 
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const QUIZ_KEYS = new Set(['id', 'subject', 'unit', 'title', 'description', 'questions']);
+const QUIZ_KEYS = new Set(['id', 'subject', 'unit', 'title', 'order', 'description', 'questions']);
 const QUESTION_KEYS = new Set(['id', 'topic', 'question', 'options', 'correct', 'explanation']);
 const OPTION_KEYS = new Set(['text', 'note']);
 
@@ -90,6 +90,7 @@ export function validateQuiz(quiz) {
   if (!isText(quiz.subject)) errors.push('quiz.subject must be a non-empty string');
   if (quiz.unit !== undefined && !isText(quiz.unit)) errors.push('quiz.unit must be a non-empty string');
   if (!isText(quiz.title)) errors.push('quiz.title must be a non-empty string');
+  if (quiz.order !== undefined && !Number.isInteger(quiz.order)) errors.push('quiz.order must be an integer');
   if (quiz.description !== undefined && typeof quiz.description !== 'string') {
     errors.push('quiz.description must be a string');
   }

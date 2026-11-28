@@ -597,13 +597,6 @@
           "name": "שאלות שהופיעו בעבר",
           "quizzes": [
             {
-              "id": "pharmacology-b-past-antibiotics",
-              "title": "אנטיביוטיקה",
-              "description": "36 שאלות שהופיעו בעבר: אנטיביוטיקה על דופן התא ועל הריבוזום, קווינולונים ועקרונות הטיפול.",
-              "questionCount": 36,
-              "topicCount": 3
-            },
-            {
               "id": "pharmacology-b-past-hormones",
               "title": "הורמונים ופוריות",
               "description": "34 שאלות שהופיעו בעבר: בלוטת התריס, יותרת המוח, הורמוני מין ואדרנל.",
@@ -611,17 +604,31 @@
               "topicCount": 4
             },
             {
-              "id": "pharmacology-b-past-antivirals-onco",
-              "title": "וירוסים, שחפת ואונקולוגיה",
-              "description": "27 שאלות שהופיעו בעבר: תרופות נגד וירוסים ופטריות, שחפת וכימותרפיה.",
-              "questionCount": 27,
-              "topicCount": 3
+              "id": "pharmacology-b-past-diabetes",
+              "title": "סוכרת",
+              "description": "21 שאלות שהופיעו בעבר: אינסולין ותרופות פומיות לסוכרת.",
+              "questionCount": 21,
+              "topicCount": 2
             },
             {
               "id": "pharmacology-b-past-cardio",
               "title": "לב, לחץ דם ומשתנים",
               "description": "33 שאלות שהופיעו בעבר: יתר לחץ דם, הפרעות קצב, תעוקת לב ומשתנים.",
               "questionCount": 33,
+              "topicCount": 3
+            },
+            {
+              "id": "pharmacology-b-past-antibiotics",
+              "title": "אנטיביוטיקה",
+              "description": "36 שאלות שהופיעו בעבר: אנטיביוטיקה על דופן התא ועל הריבוזום, קווינולונים ועקרונות הטיפול.",
+              "questionCount": 36,
+              "topicCount": 3
+            },
+            {
+              "id": "pharmacology-b-past-antivirals-onco",
+              "title": "וירוסים, שחפת ואונקולוגיה",
+              "description": "27 שאלות שהופיעו בעבר: תרופות נגד וירוסים ופטריות, שחפת וכימותרפיה.",
+              "questionCount": 27,
               "topicCount": 3
             },
             {
@@ -651,13 +658,6 @@
               "description": "46 שאלות שהופיעו בעבר: אנטיביוטיקה, תרופות ללב, משתנים, הורמונים, סוכרת וכימותרפיה.",
               "questionCount": 46,
               "topicCount": 8
-            },
-            {
-              "id": "pharmacology-b-past-diabetes",
-              "title": "סוכרת",
-              "description": "21 שאלות שהופיעו בעבר: אינסולין ותרופות פומיות לסוכרת.",
-              "questionCount": 21,
-              "topicCount": 2
             },
             {
               "id": "pharmacology-b-past-recurring",
