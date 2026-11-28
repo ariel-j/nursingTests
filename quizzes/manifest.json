@@ -611,6 +611,13 @@
               "topicCount": 10
             },
             {
+              "id": "pharmacology-b-past-2",
+              "title": "שאלות שהופיעו בעבר 2",
+              "description": "151 שאלות שהופיעו בעבר: הורמונים, סוכרת, לחץ דם, לב, אנטיביוטיקה, תרופות נגד וירוסים ופטריות, שחפת וכימותרפיה.",
+              "questionCount": 151,
+              "topicCount": 15
+            },
+            {
               "id": "recall-2",
               "title": "שאלות שהופיעו בעבר 2",
               "description": "שאלות שהופיעו במבחנים קודמים, בניסוח מותאם.",
@@ -623,6 +630,13 @@
               "description": "שאלות שהופיעו במבחנים קודמים, בניסוח מותאם.",
               "questionCount": 45,
               "topicCount": 9
+            },
+            {
+              "id": "pharmacology-b-past-recurring",
+              "title": "שאלות שחזרו",
+              "description": "24 שאלות שהופיעו בעבר ביותר ממבחן אחד: כדאי לדעת אותן בעל פה.",
+              "questionCount": 24,
+              "topicCount": 14
             }
           ]
         },
