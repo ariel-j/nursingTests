@@ -391,6 +391,11 @@ kbd {
 }
 .tab[aria-selected="true"] { color: var(--accent); border-block-end-color: var(--accent); font-weight: 600; }
 .tab-panel { margin-block-start: 0.5rem; }
+.tab-panel[hidden] { display: none; }
+.tab-panel > .tool-list, .tab-panel > .map-list { margin-block-start: 1rem; }
+/* A knowledge map is not a link itself (it has two buttons), so it does not lift on hover. */
+.map-card:hover { border-color: var(--line); transform: none; box-shadow: var(--shadow-1); }
+.map-card .actions { margin-block-start: 0.75rem; }
 .data-card summary { cursor: pointer; font-weight: 600; }
 .data-card input[type="file"] { max-inline-size: 100%; }
 

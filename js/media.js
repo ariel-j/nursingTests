@@ -3,7 +3,7 @@
 // (topic); ?subject=<id>&topic=<name> shows that topic alone: its videos first (native player,
 // captions when a .vtt was uploaded, a note when not), then podcasts (audio player), then images, PDFs and HTML pages as cards.
 import {
-  findMediaTopic, findSubject, loadManifest, loadMedia, mediaCount, mediaTopicPath, subjectPaths,
+  KNOWLEDGE_MAPS, findMediaTopic, findSubject, loadManifest, loadMedia, mediaCount, mediaTopicPath, subjectPaths,
 } from './catalog.js';
 import { trackEvent, videoEvent } from './analytics.js';
 
@@ -199,7 +199,7 @@ async function main() {
     return;
   }
   const loose = groups.find((g) => g.name === '');
-  const topics = groups.filter((g) => g.name !== '');
+  const topics = groups.filter((g) => g.name !== '' && g.name !== KNOWLEDGE_MAPS);
   $('media-groups').replaceChildren(
     ...(loose ? [renderItems(loose.items, 'h2')] : []),
     ...(topics.length > 0 ? [renderTopicLinks(subject.id, topics)] : []),

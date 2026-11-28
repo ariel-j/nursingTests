@@ -4,11 +4,14 @@ import {
   findMediaTopic,
   findSubject,
   isValidSubjectId,
+  knowledgeMaps,
+  mediaCount,
   mediaTopicPath,
   subjectOfQuiz,
   subjectPaths,
   subjectQuizzes,
   subjectStats,
+  toolTab,
   unitAnchor,
 } from '../js/catalog.js';
 import { SUMMARIES, summariesFor } from '../js/summary-list.js';
@@ -90,4 +93,32 @@ test('isValidSubjectId accepts URL-safe slugs only', () => {
 test('summariesFor keeps list order and only that subject', () => {
   assert.deepEqual(summariesFor('anatomy').map((s) => s.id), SUMMARIES.filter((s) => s.subject === 'anatomy').map((s) => s.id));
   assert.deepEqual(summariesFor('nothing'), []);
+});
+
+test('knowledgeMaps pairs each map\'s page with its PDF; maps are not counted as videos', () => {
+  const media = { subjects: { b: { groups: [
+    { name: 'סרטון', items: [{ kind: 'video', title: 'ו', src: 'v.mp4' }] },
+    { name: 'תרשימי ידע', items: [
+      { kind: 'pdf', title: 'מפה א', src: 'a.pdf' },
+      { kind: 'html', title: 'מפה א', src: 'a.html' },
+      { kind: 'pdf', title: 'מפה ב', src: 'b.pdf' },
+      { kind: 'image', title: 'תמונה', src: 'c.png' },
+    ] },
+  ] } } };
+  assert.deepEqual(knowledgeMaps(media, 'b'), [
+    { title: 'מפה א', html: 'a.html', pdf: 'a.pdf' },
+    { title: 'מפה ב', html: null, pdf: 'b.pdf' },
+  ]);
+  assert.deepEqual(knowledgeMaps(media, 'other'), []);
+  assert.deepEqual(knowledgeMaps(null, 'b'), []);
+  assert.equal(mediaCount(media, 'b'), 1);
+});
+
+test('toolTab sorts catalog tools into the subject page tabs by the page they link to', () => {
+  const tab = (href) => toolTab({ href });
+  assert.equal(tab('drugs.html?subject=pharmacology'), 'drugs');
+  assert.equal(tab('concepts.html?subject=x&deck=circulars'), 'cards');
+  assert.equal(tab('memory.html'), 'games');
+  assert.equal(tab('tools/circulars.html'), 'tools');
+  assert.equal(toolTab({}), 'tools');
 });
