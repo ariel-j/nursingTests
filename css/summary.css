@@ -36,6 +36,13 @@
 [data-system="safety"]         { --a: #8a4b08; --a-soft: #f6e9d3; --a-ink: #5f3305; --a-d: #f0b16b; --a-soft-d: #392612; --a-ink-d: #f7d3a6; }
 [data-system="sensory"]        { --a: #2d3a8c; --a-soft: #e3e6f7; --a-ink: #1f2a6b; --a-d: #a9b4ff; --a-soft-d: #232a52; --a-ink-d: #cdd3ff; }
 [data-system="sleep"]          { --a: #4a44b8; --a-soft: #e7e6fb; --a-ink: #38339a; --a-d: #908cf2; --a-soft-d: #1c1a3d; --a-ink-d: #cbc9fb; }
+[data-system="vital-signs"] { --a: #c0392b; --a-soft: #fbe4e1; --a-ink: #8a281d; --a-d: #ff9b8f; --a-soft-d: #401d19; --a-ink-d: #ffc9c0; }
+[data-system="peripheral-iv"] { --a: #1d5fb4; --a-soft: #e0ecfa; --a-ink: #134783; --a-d: #8dbaf5; --a-soft-d: #162a45; --a-ink-d: #c3dbfa; }
+[data-system="infection-control"] { --a: #4d7c0f; --a-soft: #e9f2d9; --a-ink: #365a0a; --a-d: #a3d95b; --a-soft-d: #243314; --a-ink-d: #cfeea0; }
+[data-system="nursing-process"] { --a: #8e3aa6; --a-soft: #f1e3f6; --a-ink: #66297a; --a-d: #d79af0; --a-soft-d: #34203c; --a-ink-d: #ecc9f9; }
+[data-system="pain"] { --a: #b8470c; --a-soft: #fae6da; --a-ink: #86340a; --a-d: #f4a070; --a-soft-d: #3d2214; --a-ink-d: #f9cfb4; }
+[data-system="imaging"] { --a: #3f5870; --a-soft: #e3e9f0; --a-ink: #2c3e50; --a-d: #9fb7d1; --a-soft-d: #1d2a38; --a-ink-d: #cbd9e8; }
+[data-system="laws-circulars"] { --a: #8a6d0b; --a-soft: #f5ecd2; --a-ink: #5f4a07; --a-d: #e6c35a; --a-soft-d: #352c10; --a-ink-d: #f2dd9a; }
 [data-system="pharma-b-pituitary"] { --a: #6b4fa3; --a-soft: #ece7f6; --a-ink: #4f3a80; --a-d: #bba6ee; --a-soft-d: #2a2140; --a-ink-d: #d9cdf6; }
 [data-system="pharma-b-thyroid"] { --a: #1f7a5e; --a-soft: #dcefe8; --a-ink: #165a45; --a-d: #6fcfae; --a-soft-d: #14342a; --a-ink-d: #a7e6d0; }
 [data-system="pharma-b-sex-hormones"] { --a: #a8366a; --a-soft: #f6e3ec; --a-ink: #7f2850; --a-d: #f08bb5; --a-soft-d: #40202f; --a-ink-d: #f8bcd4; }
