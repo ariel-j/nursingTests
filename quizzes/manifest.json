@@ -36,6 +36,24 @@
         }
       ],
       "quizzes": []
+    },
+    {
+      "name": "פרמקולוגיה ב",
+      "units": [
+        {
+          "name": "שחזורים",
+          "quizzes": [
+            {
+              "id": "pharmacology-b-recon-1",
+              "title": "שחזור 1",
+              "description": "שחזור מבחן בפרמקולוגיה: אנטיביוטיקה, תרופות ללב, משתנים, הורמונים, סוכרת וכימותרפיה.",
+              "questionCount": 46,
+              "topicCount": 8
+            }
+          ]
+        }
+      ],
+      "quizzes": []
     }
   ]
 }
