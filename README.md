@@ -113,6 +113,7 @@ order on the home page and in the menu; empty units and subjects show as "בקר
 | `subject` | required. Must exist in `quizzes/subjects.json`; sets the home-page section |
 | `unit` | required when the subject declares units, and must be one of them; sets the sub-section |
 | `title` | required. Sorted with numbers in order, so "מבחן 2" comes before "מבחן 10" |
+| `order` | optional integer. Quizzes with one are listed first, by that number; the rest follow by title |
 | `description` | optional string |
 | `questions[].id` | required, unique within the quiz. Keep it stable: saved progress is keyed by it |
 | `questions[].topic` | required. Used to group weak topics on the end screen |
