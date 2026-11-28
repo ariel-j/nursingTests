@@ -38,6 +38,13 @@ media/
 - **The repo is public.** Only your own material: no pptx, lecture recordings, slides or textbook scans.
   `.pptx` / `.docx` are rejected.
 
+## Knowledge maps (תרשימי ידע)
+
+A topic folder named exactly `תרשימי ידע` is not listed on the videos page. It becomes its own tab,
+"תרשימי ידע", on the subject's page, with one card per map: **פתיחה** (the `.html` page) and
+**הורדת PDF** (the `.pdf`). Give a map's two files the same name (`01 - מפת הסוכרת.html` and
+`01 - מפת הסוכרת.pdf`) so they land on one card. Other file kinds in that folder are ignored.
+
 ## Uploading on GitHub
 
 1. Open the `media/pharmacology` folder on github.com → **Add file → Upload files**.

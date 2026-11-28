@@ -65,9 +65,32 @@ export function loadManifest() {
   return pending;
 }
 
-/** How many videos and artifacts a subject has in the media manifest (0 when it has none). */
+/**
+ * The media topic (folder) that holds a subject's knowledge maps. It is shown as its own tab on the
+ * subject page, not among the videos on the media page, and is not counted as a video.
+ */
+export const KNOWLEDGE_MAPS = 'תרשימי ידע';
+
+/** How many videos and artifacts a subject has in the media manifest (0 when it has none), maps aside. */
 export function mediaCount(media, subjectId) {
-  return (media?.subjects?.[subjectId]?.groups ?? []).reduce((n, g) => n + g.items.length, 0);
+  return (media?.subjects?.[subjectId]?.groups ?? [])
+    .filter((g) => g.name !== KNOWLEDGE_MAPS)
+    .reduce((n, g) => n + g.items.length, 0);
+}
+
+/**
+ * A subject's knowledge maps, one entry per map: `{ title, html, pdf }` with the interactive page
+ * and the PDF of the same title paired up (either may be missing). Other file kinds are ignored.
+ */
+export function knowledgeMaps(media, subjectId) {
+  const group = (media?.subjects?.[subjectId]?.groups ?? []).find((g) => g.name === KNOWLEDGE_MAPS);
+  const byTitle = new Map();
+  for (const item of group?.items ?? []) {
+    if (item.kind !== 'html' && item.kind !== 'pdf') continue;
+    if (!byTitle.has(item.title)) byTitle.set(item.title, { title: item.title, html: null, pdf: null });
+    byTitle.get(item.title)[item.kind] = item.src;
+  }
+  return [...byTitle.values()];
 }
 
 /** A sub-subject (topic) of a subject's media by its name, or null. The loose files have no name. */

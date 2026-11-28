@@ -1,7 +1,7 @@
 // Home page. Without ?subject= it lists the subjects to choose from; with ?subject=<id> it shows
-// that subject: mixed practice, the printable exam, its summaries and videos, then its quizzes by unit.
+// that subject: mixed practice, the printable exam, its summaries and videos, then its quizzes and knowledge maps in tabs.
 import { isValidQuizId, mixedQuizId, progressInfo, sessionStyle, starredQuizId } from './core.js';
-import { findSubject, loadManifest, loadMedia, mediaCount, subjectPaths, subjectQuizzes, subjectStats, unitAnchor } from './catalog.js';
+import { findSubject, knowledgeMaps, loadManifest, loadMedia, mediaCount, subjectPaths, subjectQuizzes, subjectStats, unitAnchor } from './catalog.js';
 import { keys, load, loadStars } from './storage.js';
 import { summariesFor } from './summary-list.js';
 
@@ -111,23 +111,12 @@ function renderQuiz(entry) {
   );
 }
 
-/** Mixed practice, the printable exam, the summaries and the videos: whichever this subject has. */
+/** The summaries, the videos and the subject's own tools: whichever this subject has. */
 function renderTools(subject, media) {
-  const { quizCount, questionCount, groupCount, canMix } = subjectStats(subject);
   const paths = subjectPaths(subject.id);
   const summaryCount = summariesFor(subject.id).length;
   const videoCount = mediaCount(media, subject.id);
   const items = [];
-  if (canMix) {
-    items.push(card(paths.practice, 'mix-card', 'בחירת נושאים למבחן',
-      el('p', 'muted', 'בוחרים כמה נושאים, והשאלות מכל הבחנים שלהם מתערבבות לתרגול אחד.'),
-      el('p', 'meta', `${groupCount} נושאים · ${num(questionCount)} שאלות`),
-      sessionProgress(mixedQuizId(subject.name))));
-  }
-  if (quizCount > 0) {
-    items.push(card(paths.print, 'tool-card', 'מבחן להדפסה',
-      el('p', 'muted', 'מבחן מכל הנושאים או מחלקם, עם מפתח תשובות. אפשר לשמור כ‑PDF.')));
-  }
   if (summaryCount > 0) {
     items.push(card(paths.summaries, 'tool-card', 'סיכומים קצרים',
       el('p', 'muted', `${summaryCount} סיכומים מרוכזים, להדפסה או לשמירה כ‑PDF.`)));
@@ -182,34 +171,127 @@ function renderUnit(subject, unit, index) {
   return group;
 }
 
-/**
- * The subject's quizzes in one tab, "מבחנים לפי נושאים": quizzes placed directly on the subject
- * first, then each unit as a section. Returns the tab list and its panel.
- */
-function renderQuizTabs(subject) {
-  const tab = el('button', 'tab', 'מבחנים לפי נושאים');
-  tab.type = 'button';
-  tab.id = 'quizzes-tab';
-  tab.setAttribute('role', 'tab');
-  tab.setAttribute('aria-selected', 'true');
-  tab.setAttribute('aria-controls', 'quizzes-panel');
-  const tabList = el('div', 'tab-list');
-  tabList.setAttribute('role', 'tablist');
-  tabList.setAttribute('aria-label', 'תצוגות המקצוע');
-  tabList.append(tab);
+/** Mixed practice and the printable exam, the top of the quizzes tab. Null when there is neither. */
+function renderExamTools(subject) {
+  const { quizCount, questionCount, groupCount, canMix } = subjectStats(subject);
+  const paths = subjectPaths(subject.id);
+  const items = [];
+  if (canMix) {
+    items.push(card(paths.practice, 'mix-card', 'בחירת נושאים למבחן',
+      el('p', 'muted', 'בוחרים כמה נושאים, והשאלות מכל הבחנים שלהם מתערבבות לתרגול אחד.'),
+      el('p', 'meta', `${groupCount} נושאים · ${num(questionCount)} שאלות`),
+      sessionProgress(mixedQuizId(subject.name))));
+  }
+  if (quizCount > 0) {
+    items.push(card(paths.print, 'tool-card', 'מבחן להדפסה',
+      el('p', 'muted', 'מבחן מכל הנושאים או מחלקם, עם מפתח תשובות. אפשר לשמור כ‑PDF.')));
+  }
+  if (items.length === 0) return null;
+  const list = el('ul', 'quiz-list tool-list');
+  list.setAttribute('aria-label', 'מבחנים משולבים');
+  list.append(...items);
+  return list;
+}
 
-  const panel = el('div', 'tab-panel');
-  panel.id = 'quizzes-panel';
-  panel.setAttribute('role', 'tabpanel');
-  panel.setAttribute('aria-labelledby', tab.id);
+/** The quizzes tab: the exam tools, quizzes placed directly on the subject, then each unit. */
+function renderQuizzesPanel(subject) {
+  const nodes = [];
+  const examTools = renderExamTools(subject);
+  if (examTools) nodes.push(examTools);
   const own = subject.quizzes.filter((q) => isValidQuizId(q.id));
   if (own.length > 0) {
     const list = el('ul', 'quiz-list');
     list.append(...own.map(renderQuiz));
-    panel.append(list);
+    nodes.push(list);
   }
-  panel.append(...subject.units.map((unit, i) => renderUnit(subject, unit, i)));
-  return [tabList, panel];
+  nodes.push(...subject.units.map((unit, i) => renderUnit(subject, unit, i)));
+  return nodes;
+}
+
+/** A knowledge map: open the interactive page, or download the PDF. Either may be missing. */
+function renderMap(map) {
+  const box = el('li', 'quiz-card map-card');
+  box.append(el('h3', 'card-title', map.title));
+  const actions = el('div', 'actions');
+  if (map.html) {
+    const open = el('a', 'button primary', 'פתיחה');
+    open.href = fileUrl(map.html);
+    open.target = '_blank';
+    open.rel = 'noopener';
+    open.setAttribute('aria-label', `פתיחת ${map.title} בלשונית חדשה`);
+    actions.append(open);
+  }
+  if (map.pdf) {
+    const pdf = el('a', 'button secondary', 'הורדת PDF');
+    pdf.href = fileUrl(map.pdf);
+    pdf.download = '';
+    pdf.setAttribute('aria-label', `הורדת ${map.title} כקובץ PDF`);
+    actions.append(pdf);
+  }
+  box.append(actions);
+  return box;
+}
+
+/** Manifest paths keep the file names as uploaded (Hebrew, spaces); encode each segment for a URL. */
+const fileUrl = (src) => src.split('/').map(encodeURIComponent).join('/');
+
+function renderMapsPanel(maps) {
+  const list = el('ul', 'quiz-list map-list');
+  list.append(...maps.map(renderMap));
+  return [list];
+}
+
+/**
+ * The subject's tabs: "מבחנים" always, "תרשימי ידע" when the subject has maps. Arrow keys move
+ * between tabs (the usual tablist pattern). Returns the tab list and the panels.
+ */
+function renderTabs(subject, media) {
+  const maps = knowledgeMaps(media, subject.id);
+  const defs = [
+    { id: 'quizzes', label: 'מבחנים', nodes: renderQuizzesPanel(subject) },
+    ...(maps.length > 0 ? [{ id: 'maps', label: 'תרשימי ידע', nodes: renderMapsPanel(maps) }] : []),
+  ];
+  const tabList = el('div', 'tab-list');
+  tabList.setAttribute('role', 'tablist');
+  tabList.setAttribute('aria-label', 'תצוגות המקצוע');
+  const tabs = defs.map((def) => {
+    const tab = el('button', 'tab', def.label);
+    tab.type = 'button';
+    tab.id = `${def.id}-tab`;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', `${def.id}-panel`);
+    return tab;
+  });
+  const panels = defs.map((def, i) => {
+    const panel = el('div', 'tab-panel');
+    panel.id = `${def.id}-panel`;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tabs[i].id);
+    panel.append(...def.nodes);
+    return panel;
+  });
+  const select = (index, focus) => {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+    });
+    if (focus) tabs[index].focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i, false));
+    tab.addEventListener('keydown', (event) => {
+      // RTL: the tab to the right comes first, so ArrowRight goes back and ArrowLeft forward.
+      const step = { ArrowLeft: 1, ArrowRight: -1 }[event.key];
+      if (step === undefined && event.key !== 'Home' && event.key !== 'End') return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (i + step + tabs.length) % tabs.length;
+      select(next, true);
+    });
+  });
+  tabList.append(...tabs);
+  select(0, false);
+  return [tabList, ...panels];
 }
 
 function renderSubject(subject, media) {
@@ -225,7 +307,7 @@ function renderSubject(subject, media) {
   }
   const tools = renderTools(subject, media);
   if (tools) nodes.push(tools);
-  nodes.push(...renderQuizTabs(subject));
+  nodes.push(...renderTabs(subject, media));
   ui.content.replaceChildren(...nodes);
 
   // The page is built after load, so jump to a unit (#unit-2, from the side menu) once it exists.
