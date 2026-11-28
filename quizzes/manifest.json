@@ -625,6 +625,27 @@
               "topicCount": 3
             },
             {
+              "id": "recall-1",
+              "title": "מבחן 1",
+              "description": "שאלות שהופיעו במבחנים קודמים, בניסוח מותאם.",
+              "questionCount": 59,
+              "topicCount": 10
+            },
+            {
+              "id": "recall-2",
+              "title": "מבחן 2",
+              "description": "שאלות שהופיעו במבחנים קודמים, בניסוח מותאם.",
+              "questionCount": 51,
+              "topicCount": 10
+            },
+            {
+              "id": "recall-3",
+              "title": "מבחן 3",
+              "description": "שאלות שהופיעו במבחנים קודמים, בניסוח מותאם.",
+              "questionCount": 45,
+              "topicCount": 9
+            },
+            {
               "id": "pharmacology-b-past-1",
               "title": "מבחן מלא",
               "description": "46 שאלות שהופיעו בעבר: אנטיביוטיקה, תרופות ללב, משתנים, הורמונים, סוכרת וכימותרפיה.",
@@ -637,27 +658,6 @@
               "description": "21 שאלות שהופיעו בעבר: אינסולין ותרופות פומיות לסוכרת.",
               "questionCount": 21,
               "topicCount": 2
-            },
-            {
-              "id": "recall-1",
-              "title": "שאלות שהופיעו בעבר 1",
-              "description": "שאלות שהופיעו במבחנים קודמים, בניסוח מותאם.",
-              "questionCount": 59,
-              "topicCount": 10
-            },
-            {
-              "id": "recall-2",
-              "title": "שאלות שהופיעו בעבר 2",
-              "description": "שאלות שהופיעו במבחנים קודמים, בניסוח מותאם.",
-              "questionCount": 51,
-              "topicCount": 10
-            },
-            {
-              "id": "recall-3",
-              "title": "שאלות שהופיעו בעבר 3",
-              "description": "שאלות שהופיעו במבחנים קודמים, בניסוח מותאם.",
-              "questionCount": 45,
-              "topicCount": 9
             },
             {
               "id": "pharmacology-b-past-recurring",
