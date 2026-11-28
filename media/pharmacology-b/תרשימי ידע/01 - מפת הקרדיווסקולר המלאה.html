@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מפת הקרדיווסקולר המלאה</title>
+<style>
+:root{
+  --bg:#ffffff;--tx:#2c2c2a;--mu:#5f5e5a;--bd:#b4b2a9;--s1:#f7f6f2;
+  --k-bg:#f1efe8;--k-bd:#b4b2a9;--k-tx:#2c2c2a;
+  --g-bg:#e1f5ee;--g-bd:#0f6e56;--g-tx:#085041;
+  --p-bg:#eeedfe;--p-bd:#534ab7;--p-tx:#3c3489;
+  --y-bg:#faeeda;--y-bd:#854f0b;--y-tx:#633806;
+  --r-bg:#fcebeb;--r-bd:#a32d2d;--r-tx:#791f1f;
+  --b-bg:#e6f1fb;--b-bd:#185fa5;--b-tx:#0c447c;
+  --t-bg:#eaf3de;--t-bd:#3b6d11;--t-tx:#27500a;
+}
+@media (prefers-color-scheme:dark){
+:root{
+  --bg:#1f1f1d;--tx:#ececE6;--mu:#b4b2a9;--bd:#5f5e5a;--s1:#2a2a27;
+  --k-bg:#2c2c2a;--k-bd:#6b6a64;--k-tx:#ececE6;
+  --g-bg:#04342c;--g-bd:#5dcaa5;--g-tx:#9fe1cb;
+  --p-bg:#26215c;--p-bd:#afa9ec;--p-tx:#cecbf6;
+  --y-bg:#412402;--y-bd:#ef9f27;--y-tx:#fac775;
+  --r-bg:#501313;--r-bd:#f09595;--r-tx:#f7c1c1;
+  --b-bg:#042c53;--b-bd:#85b7eb;--b-tx:#b5d4f4;
+  --t-bg:#173404;--t-bd:#97c459;--t-tx:#c0dd97;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.55}
+.page{max-width:1100px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:22px;font-weight:600;margin:6px 0 4px}
+h2{font-size:17px;font-weight:600;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+.sub{color:var(--mu);font-size:13px;margin:0 0 14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;font-size:12px}
+.legend span{padding:2px 10px;border-radius:12px;border:1px solid}
+.row{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.n{border:1px solid var(--k-bd);border-radius:8px;padding:8px 6px;text-align:center;background:var(--k-bg);color:var(--k-tx)}
+.n b{display:block;font-weight:600;font-size:14px}
+.n small{display:block;font-size:12px;opacity:.9}
+.k{background:var(--k-bg);border-color:var(--k-bd);color:var(--k-tx)}
+.g{background:var(--g-bg);border-color:var(--g-bd);color:var(--g-tx)}
+.p{background:var(--p-bg);border-color:var(--p-bd);color:var(--p-tx)}
+.y{background:var(--y-bg);border-color:var(--y-bd);color:var(--y-tx)}
+.r{background:var(--r-bg);border-color:var(--r-bd);color:var(--r-tx)}
+.b{background:var(--b-bg);border-color:var(--b-bd);color:var(--b-tx)}
+.t{background:var(--t-bg);border-color:var(--t-bd);color:var(--t-tx)}
+.row>div{display:flex;flex-direction:column;min-width:0}
+.d{border:1px solid var(--bd);border-radius:8px;padding:8px;font-size:12.5px;background:var(--s1);text-align:right;flex:1}
+.d p{margin:0 0 5px}.d p:last-child{margin:0}
+.ar{text-align:center;color:var(--mu);font-size:18px;line-height:1.2;margin:3px 0}
+.root{max-width:380px;margin:0 auto}
+.note{font-size:12px;color:var(--mu);margin-top:12px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:760px}
+th,td{border:1px solid var(--bd);padding:6px 8px;text-align:right;vertical-align:top}
+th{background:var(--k-bg);font-weight:600;position:sticky;top:0}
+td.gp{color:var(--b-tx);font-weight:600}
+td.gn{color:var(--r-tx);font-weight:600}
+tr.grp td{background:var(--s1);font-weight:600;text-align:center}
+ul.l{margin:0;padding:0 18px 0 0}
+ul.l li{margin:0 0 5px}
+.box{border:1px solid var(--bd);border-radius:8px;padding:10px 12px;background:var(--s1)}
+.box h3{margin:0 0 6px;font-size:14px;font-weight:600}
+bdi{unicode-bidi:isolate}
+@page{size:A4 landscape;margin:8mm}
+@media print{html{zoom:.82}body{font-size:13px}.d{font-size:12.5px}table{min-width:0;font-size:12px}th{position:static}.row>div{break-inside:auto}.d{break-inside:auto}tr{break-inside:avoid}.page{padding:0}.page{max-width:none}h2{break-after:avoid}.row>div,tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>מפת הקרדיווסקולר המלאה</h1>
+<p class="sub">יתר לחץ דם, משתנים, תעוקה ו-ACS, אי ספיקת לב והפרעות קצב, כולל שלושת השקפים האחרונים (Adenosine, Digoxin, Magnesium). בסוף: טבלת סיכום, בחירה לפי מצב ורשימת דגשים ואינטראקציות. מבוסס על שקפי "תרופות קרדיווסקולריות".</p>
+<div class="legend"><span class="b">יתר לחץ דם</span><span class="t">משתנים</span><span class="r">תעוקה ו-ACS</span><span class="p">אי ספיקת לב</span><span class="y">הפרעות קצב</span></div>
+<p class="note" style="margin-top:4px">* = תוספת שלי מעבר לשקפים. מה שלא מסומן נלקח מהשקפים.</p>
+<div id="w"></div>
+</div>
+<script>
+function T(s){return s.replace(/(\(?[A-Za-z0-9][A-Za-z0-9\-\.\/()'’,+ =×%]*[A-Za-z0-9)%])/g,'<bdi>$1</bdi>');}
+const C=(cls,t,s,ls)=>'<div><div class="n '+cls+'"><b>'+T(t)+'</b>'+(s?'<small>'+T(s)+'</small>':'')+'</div><div class="ar">↓</div><div class="d">'+ls.map(x=>'<p>'+T(x)+'</p>').join('')+'</div></div>';
+const R=(cols)=>'<div class="row">'+cols.join('')+'</div>';
+const A='<div class="ar">↓</div>';
+const H=(cls,t,s)=>'<div class="n root '+cls+'"><b>'+T(t)+'</b>'+(s?'<small>'+T(s)+'</small>':'')+'</div>';
+const S=(t)=>'<h2>'+T(t)+'</h2>';
+const L=(arr)=>'<ul class="l">'+arr.map(x=>'<li>'+T(x)+'</li>').join('')+'</ul>';
+const Bx=(t,arr)=>'<div class="box"><h3>'+T(t)+'</h3>'+L(arr)+'</div>';
+const TBL=(heads,rows)=>'<div class="tw"><table><thead><tr>'+heads.map(x=>'<th>'+T(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>r.grp?'<tr class="grp"><td colspan="'+heads.length+'">'+T(r.grp)+'</td></tr>':'<tr>'+r.map(c=>'<td>'+String(c).split('; ').map(T).join('<br>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const SUB=(t)=>'<h3 style="font-size:15px;margin:22px 0 8px">'+T(t)+'</h3>';
+let h='';
+
+/* 1 */
+h+=S('1. מפת-על: חמשת הנושאים');
+h+=H('k','תרופות קרדיווסקולריות','107 שקפים')+A;
+h+=R([
+C('b','יתר לחץ דם','AAABCD',['ACE inhibitors, ARBs, Alpha blockers, Beta blockers, Calcium channel blockers, Diuretics','בנוסף: Aliskiren, ARNI, Hydralazine, Minoxidil','פירוט בחלק 2']),
+C('t','משתנים','חמש קבוצות',['לפי מקטע בנפרון: Acetazolamide, Loop, Thiazides, K-sparing, Osmotic','פירוט בחלק 3']),
+C('r','תעוקת חזה ו-ACS','איסכמיה',['Nitrates, Beta blockers, CCB','ACS: Aspirin, Clopidogrel, Heparin, MONA','פירוט בחלק 4']),
+C('p','אי ספיקת לב','כשל לבבי',['ACE inhibitors, ARBs, ARNI, Beta blockers, Spironolactone, משתנים, Digoxin, Inotropes, Ivabradine','פירוט בחלק 5']),
+C('y','הפרעות קצב','4 קבוצות + Class V',['Class I-V','פירוט בחלק 6'])
+]);
+
+/* 2 hypertension */
+h+=S('2. יתר לחץ דם');
+h+=R([
+C('k','הרוצח השקט','כ-30% מהבוגרים בארה"ב',['שנים בלי תסמינים עד נזק בלתי הפיך לאיברי המטרה','כליות: אי ספיקה ודיאליזה','מוח: אירוע מוחי (אוטם או דימום)','לב: אי ספיקת לב ומחלת לב כלילית','כלי דם ועיניים: פגיעה וסקולרית ועיוורון','גורמי סיכון לטרשת עורקים: יל"ד, סוכרת, היפרליפידמיה, עישון, סיפור משפחתי']),
+C('k','התערבות לא תרופתית','',['הורדת משקל, פחות אלכוהול, יותר פעילות גופנית, הפסקת עישון','דיאטה דלת נתרן ושומן, עשירה באשלגן, סידן ומגנזיום','להפסיק תרופה שמעלה לחץ, למשל NSAIDs','כ-5% מהחולים: יל"ד משני, צריך לאבחן את המחלה הבסיסית']),
+C('b','הנוסחאות','',['CO = SV × HR','MAP = CO × TPR','SV נפח פעימה, HR דופק, CO תפוקת לב, TPR התנגדות פריפרית','כל תרופה מורידה לחץ דרך אחת מהשלוש: הורדת דופק, הורדת נפח פעימה, הורדת התנגדות פריפרית'])
+]);
+h+=SUB('המערכת רנין-אנגיוטנסין: ACE inhibitors, ARBs, Aliskiren, ARNI');
+h+=R([
+C('b','ACE inhibitors','סיומת -pril: Captopril, Enalapril',[
+ 'חוסמים את האנזים ACE: אין Angiotensin II (מכווץ עורקים)',
+ 'תוצאה: הרחבת כלי דם. וגם פחות Aldosterone (שמפריש אשלגן, סופג נתרן ומים)',
+ 'יתרונות: בסוכרתיים עם אלבומינוריה מגנים על הכליה. באי ספיקת לב מונעים Remodelling',
+ 'תופעות: לחץ נמוך, היפרקלמיה (בעיקר בא"ס כליות), שיעול יבש כרוני, החמרת אי ספיקת כליות בהיצרות עורקי כליה, פריחה ב-Captopril, אנגיואדמה (נדיר וקטלני)',
+ 'אסור בהריון (כליות העובר) ובהנקה',
+ 'Captopril מתחיל לפעול אחרי 30 דקות; Enalapril הרבה יותר מאוחר'
+]),
+C('b','ARBs','סיומת -sartan',[
+ 'חוסמים את הקולטן של Angiotensin II',
+ 'מרפים גם את העורקיקים, כי הקולטנים האלה נמצאים על שריר חלק של כלי דם',
+ 'רוב מה שנכון ל-ACE נכון גם כאן',
+ 'שיעול הרבה פחות שכיח, פחות פריחה קשה ואנגיואדמה'
+]),
+C('b','Aliskiren','חוסם ישיר של רנין',[
+ 'חוסם את רנין, הצעד הראשון בשרשרת',
+ 'תופעות: שיעול, אנגיואדמה, שלשול, היפרקלמיה',
+ 'לא לתת יחד עם ACE inhibitor: שני צעדים באותה שרשרת נחסמים (הלחץ נופל והאשלגן עולה: זו הסקה שלנו)'
+]),
+C('b','ARNI','Sacubitril / Valsartan (Entresto)',[
+ 'Sacubitril חוסם את Neprilysin, האנזים שמפרק פפטידים נתריאורטיים (מרחיבים כלי דם ומוציאים נתרן ומים)',
+ 'Valsartan הוא ARB: בלעדיו Angiotensin II היה עולה ומבטל את התועלת',
+ 'באי ספיקת לב עם תסמינים, במקום ACEI או ARB. פעמיים ביום',
+ 'תופעות: לחץ נמוך, אנגיואדמה (סיכון גבוה יותר)',
+ 'להפסיק ACE inhibitor לפחות 36 שעות לפני תחילת ARNI'
+])
+]);
+h+=SUB('חוסמי אלפא, חוסמי בטא, חוסמי תעלות סידן');
+h+=R([
+C('p','חוסמי אלפא','סיומת -azosin',[
+ 'חוסמים קולטן alpha-1 על שריר חלק של כלי דם: אדרנלין ונוראדרנלין לא מכווצים, לכן הרחבה וירידת לחץ',
+ 'תופעה בולטת: Orthostatic hypotension, במיוחד אחרי הכדור הראשון (First dose effect). מחלישה בטיפול ממושך. מתחילים במינון נמוך',
+ 'יתרון: שיפור בתסמינים בפרוסטטה מוגדלת (החלשת הספזם בצוואר שלפוחית השתן)'
+]),
+C('p','חוסמי בטא','סיומת -lol: Atenolol, Bisoprolol, Metoprolol, Propranolol',[
+ 'נוגדים את המערכת הסימפטטית: בטא-1 בלב ובכליה; בטא-2 בעורקיקים, בלב, בלבלב ובסימפונות',
+ 'Selective (בטא-1) או Non-selective (שני הקולטנים)',
+ 'סכנה: אסטמה, במיוחד בלא סלקטיביים. סלקטיביים פחות פוגעים בנשימה ובסוכרת',
+ 'תופעות: לחץ נמוך, ברדיקרדיה, ירידה בסיבולת וחולשה, החמרת אי ספיקת לב (למרות שמשתמשים בהם גם לטיפול בה), חסימת הולכה, התכווצות סימפונות',
+ 'היפוגליקמיה: גורמים לה וגם מסתירים אותה (אין טכיקרדיה)',
+ 'להפסיק בהדרגה (כשבועיים)'
+]),
+C('p','Calcium channel blockers','CCB',[
+ 'חוסמים כניסת סידן לשריר חלק: פחות התכווצות, TPR ולחץ יורדים',
+ 'Dihydropyridines (סיומת -dipine: Amlodipine, Felodipine, Nifedipine): פועלים בעיקר על העורקיקים',
+ 'Non-dihydropyridines (Verapamil, Diltiazem): פועלים על שריר הלב והולכה: SV ו-HR יורדים',
+ 'תופעות DHP: כאב ראש, הסמקה, בצקות ברגליים',
+ 'תופעות Non-DHP: עצירות, סיכון להפרעות קצב (Verapamil), החמרת אי ספיקת לב'
+])
+]);
+h+=SUB('משבר יתר לחץ דם, Hydralazine, Minoxidil');
+h+=R([
+C('r','Hypertensive crisis','לחץ גבוה מאוד ביחד עם פגיעה חריפה',[
+ 'אחד מאלה: אנצפלופתיה, אירוע מוחי, אירוע כלילי חריף, בצקת ריאות, אקלמפסיה, דימום עורקי, דיסקציה של האאורטה, חבלת ראש קשה',
+ 'טיפול תוך ורידי באשפוז: Labetalol (חוסם בטא ואלפא), Hydralazine (הרחבת כלי דם, מנגנון לא ברור), Nitroglycerin (הרחבת כלי דם)'
+]),
+C('y','Hydralazine ו-Minoxidil','מרחיבי עורקיקים (שקף 35)',[
+ 'Hydralazine: יל"ד בהריון. תופעה: תסמונת דמוית לופוס',
+ 'Minoxidil: יל"ד עמיד לטיפול. תופעה: גדילת שיער',
+ 'שתיהן: טכיקרדיה והחמרת תעוקה, שמירת מלח ומים. לכן משלבים עם חוסמי בטא ומשתנים'
+])
+]);
+h+='<h3 style="font-size:15px;margin:22px 0 8px">איזה מתג כל קבוצה מזיזה</h3>';
+h+=TBL(['קבוצה','HR','SV','TPR'],[
+['ACE inhibitors, ARBs','','','↓'],
+['חוסמי אלפא','','','↓'],
+['חוסמי בטא','↓','↓',''],
+['CCB, Dihydropyridines','','','↓'],
+['CCB, Non-DHP','↓','↓',''],
+['משתנים','','↓ (נפח דם)','']
+]);
+
+/* 3 diuretics */
+h+=S('3. משתנים: לפי המקטע בנפרון');
+h+=H('t','הכליה סופגת נתרן, והמים הולכים אחריו','משתן חוסם ספיגת נתרן, ולכן יוצא יותר שתן')+A;
+h+=R([
+C('t','צינור מקורב (PCT)','ספיגת נתרן 65-70%',[
+ 'Acetazolamide: מעכב Carbonic anhydrase',
+ 'לא בשימוש ליתר לחץ דם. כן בגלאוקומה ובמחלת הרים',
+ 'תופעות: חמצת מטבולית, אבנים בכליות. לא בחולי שחמת',
+ 'Osmotic diuretics: Mannitol, Urea. לחץ תוך גולגולתי, כשל כלייתי בהלם, הרעלות, טראומה. המטרה: לשמור על זרימת שתן. תופעות: התייבשות, שינויים בנתרן'
+]),
+C('t','לולאה עולה עבה (TAL)','כ-25%',[
+ 'Loop diuretics: Furosemide (Fusid, Lasix), Bumetanide, Ethacrynic acid, Torsemide',
+ 'האשלגן עובר באותה תעלה: חסימה גורמת לירידה באשלגן',
+ 'חשוב באי ספיקת לב. לא מתחילים איתו. ב-IV בבצקת ריאות ובאי ספיקה קשה',
+ 'פעולה קצרה (2-4 שעות), כלייתי',
+ 'תופעות: אובדן שמיעה (בעיקר עם Aminoglycosides), היפראוריצמיה, הלם תת-נפחי, היפוקלמיה, היפומגנזמיה'
+]),
+C('t','צינור מרוחק (DCT)','כ-5%',[
+ 'Thiazides: Chlorothiazide, Hydrochlorothiazide (HCTZ), Metolazone, Chlorthalidone, Indapamide',
+ 'פופולריים מאוד ביתר לחץ דם',
+ 'מגבירים הפרשת נתרן וכלור, מאבדים אשלגן ומגנזיום, ומפחיתים הפרשת סידן',
+ 'בטווח קצר הנפח יורד (CO יורד); בטווח ארוך הנפח חוזר אבל יש הרחבת כלי דם (מנגנון לא ברור)',
+ 'פומי. 1-3 שבועות לירידה יציבה בלחץ',
+ 'תופעות: היפוקלמיה, היפונתרמיה, מחסור בנוזלים, היפראוריצמיה, היפרקלצמיה, היפרגליקמיה'
+]),
+C('t','צינור מאסף','1-2%',[
+ 'K-sparing: Spironolactone (Aldactone), Eplerenone (Inspra), Triamterene, Amiloride',
+ 'Aldosterone גורם לספיגת נתרן והפרשת אשלגן ופרוטונים. החוסמים מונעים את זה',
+ 'Spironolactone: היפרקלמיה, גינקומסטיה והפרעות מחזור (מפעיל גם קולטן אסטרוגן)',
+ 'היפרקלמיה: זהירות בשילוב עם ACE inhibitors',
+ 'עוד: בטן רגיזה, בחילות, בלבול'
+])
+]);
+
+/* 4 angina and ACS */
+h+=S('4. תעוקת חזה ו-ACS');
+h+=R([
+C('r','הרובד הטרשתי','Atheroma',[
+ 'מקרופגים סופגים שומן והופכים ל-Foam cells',
+ 'רובד יציב: הרבה שריר חלק, מעט שומן. מצר לאט: תעוקה יציבה',
+ 'רובד בלתי יציב: הרבה שומן ומקרופגים, כיפה דקה. נקרע בקלות',
+ 'קרע ברובד: Collagen ו-Tissue factor נחשפים לדם, נוצר Thrombus: תחילת ACS',
+ 'עורקים קולטראליים (גיבוי) מגבילים את הנזק; בלעדיהם אפשר למות באירוע ראשון'
+]),
+C('r','שלושה סוגי תעוקה','',[
+ 'יציבה: היצרות משמעותית; במאמץ, חולפת במנוחה; מגיבה לניטראטים. קוצר נשימה במאמץ יכול להיות ביטוי (קשישים, סוכרתיים)',
+ 'בלתי יציבה: במנוחה או מאמץ קל, 10 דקות ויותר; מתגברת (4-6 שבועות); חדשה. ללא טיפול: אוטם',
+ 'Prinzmetal: ספזם זמני של העורקים',
+ 'אבחון: אנמנזה, בדיקה, אק"ג, Cardiac biomarkers',
+ 'גורמי סיכון: סוכרת, עישון, יל"ד, היפרכולסטרולמיה, סיפור משפחתי מדרגה ראשונה, גיל, מין'
+]),
+C('r','הרציונל לטיפול','',[
+ 'לשפר זרימה בעורקי הלב',
+ 'להוריד צריכת חמצן של הלב',
+ 'למנוע קרישי דם',
+ 'המטרה: איזון Supply / Demand'
+])
+]);
+h+=A+H('r','תעוקה כרונית: Nitrates, Beta blockers, CCB')+A;
+h+=R([
+C('r','Nitrates','Nitroglycerin, Isosorbide dinitrate, Isosorbide mononitrate',[
+ 'הרפיית הורידים: פחות החזר ורידי, Preload יורד, הלב עובד פחות',
+ 'הרחבת עורקים אפיקרדיאליים וזרימה בקולטראלים',
+ 'אפקט אנטי-תרומבוטי תלוי ב-NO (Nitric Oxide)',
+ 'מתן לפני פעילות גופנית (פרופילקטי). נספג מהר דרך הריריות: תרסיס (גם כדור ומדבקה)',
+ 'תופעות: כאב ראש פועם, סחרחורת בעמידה',
+ 'נחלשת באוויר, בנוזל ובאור. אם אין נימול בזמן ריסוס: להצטייד בחדשה',
+ 'אין תגובה: יכול לסמן החמרה בהיצרות',
+ 'אסור לשלב עם Sildenafil (Viagra)'
+]),
+C('r','חוסמי בטא בתעוקה','',[
+ 'מורידים צריכת חמצן: דופק ועוצמת כיווץ יורדים',
+ 'התוויות נגד יחסיות: אסתמה, חסם AV, ברדיקרדיה קשה, Raynaud, דיכאון',
+ 'תופעות: עייפות, חלומות מופרעים, החמרת אי ספיקה, פריפריות קרות, חוסר רגישות להיפוגליקמיה',
+ 'הפסקה הדרגתית, כשבועיים',
+ 'סלקטיביים לבטא-1: פחות הפרעות נשימה וסוכרת'
+]),
+C('r','CCB בתעוקה','',[
+ 'DHP: הרחבת כלי דם, Afterload יורד. Non-DHP: גם דופק וכיווץ יורדים. יעילים כמו חוסמי בטא',
+ 'אין לשלב חוסם בטא עם Non-DHP',
+ 'אין להשתמש ב-Nifedipine בתעוקה: טכיקרדיה רפלקסית עלולה להחמיר איסכמיה',
+ 'סדר: מתחילים בחוסם בטא. מוסיפים CCB בחולה עם תסמינים שכבר על ניטראטים וחוסם בטא',
+ 'CCB במקום חוסם בטא: COPD או אסטמה, הפרעות הולכה, Prinzmetal, מחלה וסקולרית פריפרית'
+])
+]);
+h+=A+H('r','ACS: תסמונת כלילית חריפה','חיים בסכנה. תרופות קודם, אחר כך צנתור או מעקפים')+A;
+h+=R([
+C('r','לשפר זרימה','',[
+ 'צנתור והשתלת סטנט בהקדם. אם אין מעבדת צנתור: טיפול תרומבוליטי',
+ 'עד אז: Aspirin 300 מ"ג בלעיסה וגם Prasugrel או Clopidogrel (גם במינון מוגבר)',
+ 'נוגד קרישה: Heparin ב-IV או LMWH בזריקה תת-עורית'
+]),
+C('r','להוריד צריכה','',[
+ 'חוסם בטא אם יש טכיקרדיה ואין סימני אי ספיקת לב חריפה',
+ 'Nitroglycerin: מוריד Preload וגם כאב',
+ 'להוריד Afterload אם הלחץ גבוה',
+ 'Morphine: מוריד כאב ופעילות אדרנרגית',
+ 'חמצן: סטורציה מקסימלית, במיוחד אם יש גודש'
+]),
+C('r','MONA','',['Morphine','Oxygen','Nitroglycerin','Aspirin'])
+]);
+
+/* 5 heart failure */
+h+=S('5. אי ספיקת לב');
+h+=R([
+C('p','מה זה','',[
+ 'הלב לא מצליח לשאוב מספיק דם. תסמינים: קוצר נשימה, עייפות, אגירת נוזלים',
+ 'סיבות: מחלת לב טרשתית, אוטם, יל"ד, מחלת מסתמים, מחלה מולדת',
+ 'מטרות הטיפול: שיפור תסמינים, האטת המחלה, הגדלת הישרדות',
+ 'תגובות פיצוי: פעילות סימפטטית, הפעלת רנין-אנגיוטנסין, היפרטרופיה'
+]),
+C('p','הנחיות ותרופות מחמירות','',[
+ 'שתייה 1.5-2 ליטר ביום, נתרן מתחת ל-2000 מ"ג ליום',
+ 'מחמירות אי ספיקה: NSAIDs, Metformin, Thiazolidinediones (שמירת נוזלים), מעכבי PDE-5, אנטי-אריתמיות, Tricyclic antidepressants, CCB (Non-DHP)',
+ 'הקבוצות לטיפול: ACE inhibitors, ARBs, ARNI, Spironolactone ו-Eplerenone, חוסמי בטא, משתנים, Hydralazine עם Isosorbide'
+]),
+C('p','שלבי אי ספיקה','שקף 96',[
+ 'A: סיכון, בלי תסמינים: טיפול בגורמי סיכון',
+ 'B: מחלת לב בלי תסמינים: ACE inhibitor או ARB',
+ 'C: עם תסמינים: ACE inhibitor וחוסם בטא לכולם; הגבלת נתרן, משתנים ו-Digoxin; Aldosterone antagonists ו-Hydralazine עם Isosorbide לחלק'
+])
+]);
+h+=A+H('p','תרופות יונוטרופיות: מעלות כיווץ ו-CO','מעלות סידן בתא. רובן IV לזמן קצר באשפוז, חוץ מ-Digoxin')+A;
+h+=R([
+C('p','Digoxin','Digitalis glycosides: Lanoxin',[
+ 'מעלה סידן בתא, מגביר כיווץ ומאט הפעלה סימפטטית',
+ 'פומי או בזריקה. מחצית חיים 30-40 שעות. פינוי כלייתי',
+ 'חלון טיפולי צר מאוד: אנורקסיה, בחילות, הקאות, טשטוש ראייה, הפרעות קצב',
+ 'היפוקלמיה מחמירה הרעלה',
+ 'Verapamil ו-Amiodarone מעלים את הריכוז שלו',
+ 'אנטידוט: Digibind'
+]),
+C('p','Dobutamine, Dopamine','אגוניסטים של בטא',['אפקט יונוטרופי חיובי ווזודילטציה','IV לזמן קצר']),
+C('p','Milrinone','Phosphodiesterase inhibitor',['מעלה cAMP בתוך התא','IV לזמן קצר']),
+C('p','Nesiritide','פפטיד נתריאורטי',['חלופה למשתנים באי ספיקה חריפה קשה','מוציא מים ונתרן, מוריד Preload ו-Afterload','מחצית חיים כ-20 דקות, באינפוזיה','תופעות: לחץ נמוך, סחרחורת, פגיעה בכליה']),
+C('p','Ivabradine','חוסם זרם HCN (funny current)',['מאט את הדופק בצומת SA, בלי להוריד כיווץ או לחץ','לדופק מעל 70 שכבר על חוסם בטא ו-RAAS','פעמיים ביום','תופעות: הבהובי אור, ברדיקרדיה, כאב ראש','אסור בהריון, בהנקה ועם מעכבי CYP3A4'])
+]);
+
+/* 6 arrhythmias */
+h+=S('6. הפרעות קצב');
+h+=H('y','הפרעה ביצירת הדחף או בהולכתו','4 קבוצות, וכולן יכולות גם לגרום להפרעת קצב (Pro-arrhythmic)')+A;
+h+=R([
+C('y','Class I','חוסמי תעלות נתרן',[
+ 'פחות בשימוש בגלל אפקט פרו-אריתמי',
+ 'IA: Disopyramide, Procainamide, Quinidine',
+ 'IB: Lidocaine, Mexiletine',
+ 'IC: Flecainide, Propafenone',
+ 'שלוש תתי-קבוצות לפי משך ההשפעה על פוטנציאל הפעולה בחדרים'
+]),
+C('y','Class II','חוסמי בטא',[
+ 'דופק ועוצמת כיווץ יורדים',
+ 'Metoprolol: נרחב בשימוש, פחות ברונכוספזם',
+ 'Esmolol: פעולה קצרה (מחצית חיים קצרה), IV בחירום (למשל בניתוח), Onset מהיר',
+ 'Atenolol'
+]),
+C('y','Class III','חוסמי תעלות אשלגן',[
+ 'מאריכים Repolarization ואת התקופה הרפרקטורית',
+ 'Amiodarone, Dofetilide, Dronedarone, Ibutilide',
+ 'יכולים לגרום לאריתמיות'
+]),
+C('y','Class IV','CCB (Non-DHP)',['Diltiazem, Verapamil']),
+C('y','Class V','מהמצגת החדשה',[
+ 'Adenosine: חוסם הולכה ב-AV node, IV, מחצית חיים 6-10 שניות. תופעות: סומק ולחץ בחזה',
+ 'Digoxin: מעכב Na/K ATPase, מעלה סידן ומאט הולכה ב-AV node. אנטידוט: Digibind',
+ 'Magnesium: חוסם סידן ומעכב את הקוצב SA. רק ב-TdP (הפרעת קצב חדרית). תופעות: לחץ נמוך, סומק והזעה'
+])
+]);
+h+=A+H('y','Amiodarone: הכי נפוצה','מכילה יוד')+A;
+h+=R([
+C('y','Amiodarone','Cordarone',[
+ 'פעילות מכל הטיפוסים (כולל חסימת בטא)',
+ 'פוטנציאל נמוך יחסית לגרום להפרעות קצב חדשות',
+ 'לא נספגת במלואה בפה. מחצית חיים ארוכה במיוחד: שבועות. מתפזרת ברקמות שומן, לכן לוקח זמן להשיג אפקט',
+ 'תופעות: פיברוזיס ריאתי, רעילות לכבד, פגיעה בראייה, היפו או היפר-תירואידיזם',
+ 'אינטראקציות עם תרופות רבות: לשים לב!'
+]),
+C('y','לפי סוג ההפרעה','שקף 98',[
+ 'פרפור ופלפול פרוזדורים: Metoprolol, Verapamil, Diltiazem, Digoxin, Amiodarone, ועם נוגדי קרישה',
+ 'SVT חריף: Adenosine',
+ 'טכיקרדיה חדרית: Lidocaine ו-Amiodarone'
+])
+]);
+
+/* 7 summary table */
+h+=S('7. טבלת סיכום: כל התרופות במקום אחד');
+h+='<p class="sub">הכול מהשקפים. מה שלא מהשקפים מסומן *.</p>';
+h+=TBL(['קבוצה','תרופות','מנגנון','שימוש עיקרי','תופעות לוואי, התוויות נגד ודגשים'],[
+{grp:'יתר לחץ דם'},
+['ACE inhibitors','Captopril, Enalapril (-pril)','חוסם ACE: פחות Angiotensin II ופחות Aldosterone','יל"ד, סוכרתיים עם אלבומינוריה, אי ספיקת לב','שיעול יבש, היפרקלמיה, אנגיואדמה, לחץ נמוך; אסור בהריון ובהנקה'],
+['ARBs','-sartan','חוסם קולטן Angiotensin II','כמו ACE','כמו ACE, בלי כמעט שיעול ואנגיואדמה'],
+['Aliskiren','Aliskiren','חוסם רנין','יל"ד','שיעול, אנגיואדמה, שלשול, היפרקלמיה; לא עם ACE inhibitor'],
+['ARNI','Sacubitril + Valsartan','חוסם Neprilysin וגם קולטן AT1','אי ספיקת לב עם תסמינים','לחץ נמוך, אנגיואדמה; להפסיק ACEI 36 שעות לפני'],
+['חוסמי אלפא','-azosin','חוסם alpha-1 בכלי דם','יל"ד, פרוסטטה מוגדלת','Orthostatic hypotension, First dose effect'],
+['חוסמי בטא','Atenolol, Bisoprolol, Metoprolol, Propranolol','חוסמים בטא-1 (ובטא-2)','יל"ד, תעוקה, אי ספיקה, הפרעות קצב','ברדיקרדיה, אסטמה, מסתירים היפוגליקמיה, החמרת אי ספיקה'],
+['CCB, DHP','Amlodipine, Felodipine, Nifedipine','הרחבת עורקיקים','יל"ד, תעוקה','כאב ראש, הסמקה, בצקות ברגליים; Nifedipine לא בתעוקה'],
+['CCB, Non-DHP','Verapamil, Diltiazem','פועלים על הלב וההולכה','יל"ד, תעוקה, הפרעות קצב','עצירות, הפרעות קצב, החמרת אי ספיקה; לא עם חוסם בטא'],
+['Hydralazine','Hydralazine','הרחבת עורקיקים','משבר, יל"ד בהריון','טכיקרדיה, לופוס, שמירת נוזלים'],
+['Minoxidil','Minoxidil','הרחבת עורקיקים','יל"ד עמיד','גדילת שיער, טכיקרדיה, שמירת נוזלים'],
+{grp:'משתנים'},
+['Thiazides','HCTZ, Chlorthalidone, Indapamide','DCT: פחות ספיגת נתרן','יל"ד','היפוקלמיה, היפונתרמיה, היפרקלצמיה, היפראוריצמיה, היפרגליקמיה'],
+['Loop','Furosemide, Bumetanide, Torsemide','TAL: חוסם תעלת נתרן-אשלגן','אי ספיקה, בצקת ריאות','אובדן שמיעה, היפוקלמיה, היפומגנזמיה, הלם תת-נפחי'],
+['K-sparing','Spironolactone, Eplerenone, Triamterene, Amiloride','חוסמים Aldosterone בצינור המאסף','אי ספיקה, שמירת אשלגן','היפרקלמיה; Spironolactone: גינקומסטיה'],
+['Acetazolamide','Acetazolamide','מעכב Carbonic anhydrase','גלאוקומה, מחלת הרים','חמצת, אבנים; לא בשחמת'],
+['Osmotic','Mannitol, Urea','אוסמוזה בטובולים','לחץ תוך גולגולתי, כשל כלייתי','התייבשות, שינויי נתרן'],
+{grp:'תעוקה, ACS'},
+['Nitrates','Nitroglycerin, Isosorbide dinitrate, Isosorbide mononitrate','הרחבת ורידים: Preload יורד','תעוקה, ACS','כאב ראש פועם, סחרחורת; אסור עם Sildenafil'],
+['ACS','Aspirin 300 מ"ג, Clopidogrel, Prasugrel, Heparin, LMWH','אנטי-תרומבוטי','ACS','—'],
+{grp:'אי ספיקת לב'},
+['Digoxin','Digoxin','מעלה סידן בתא','אי ספיקה, הפרעות קצב','חלון צר; Verapamil ו-Amiodarone מעלים רמה; היפוקלמיה מחמירה'],
+['Inotropes IV','Dobutamine, Dopamine, Milrinone','בטא אגוניסטים; מעלים cAMP','אי ספיקה חריפה','IV קצר'],
+['Nesiritide, Ivabradine','Nesiritide, Ivabradine','פפטיד נתריאורטי; חוסם HCN','אי ספיקה חריפה קשה; דופק מעל 70','לחץ נמוך; הבהובי אור, ברדיקרדיה'],
+{grp:'אנטי-אריתמיות'},
+['Class I','Quinidine, Procainamide, Lidocaine, Flecainide...','חוסמי תעלות נתרן','הפרעות קצב','אפקט פרו-אריתמי'],
+['Class II','Metoprolol, Esmolol, Atenolol','חוסמי בטא','פרפור, פלפול, טכיקרדיה','Esmolol IV קצר'],
+['Class III','Amiodarone, Dofetilide, Dronedarone, Ibutilide','חוסמי תעלות אשלגן','הפרעות קצב','Amiodarone: ריאה, כבד, ראייה, תריס'],
+['Class IV','Verapamil, Diltiazem','CCB','פרפור, פלפול','כמו CCB'],
+['Class V','Adenosine, Digoxin, Magnesium','AV node (Adenosine, Digoxin), Magnesium: TdP','SVT חריף (Adenosine); TdP (Magnesium)','סומק ולחץ בחזה; לחץ נמוך']
+]);
+
+/* 8 selection */
+h+=S('8. מה לבחור לפי מצב');
+h+='<div class="row" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">';
+h+=Bx('מצבים קליניים ותרופה',[
+ 'משבר יתר לחץ דם: Labetalol, Hydralazine או Nitroglycerin ב-IV',
+ 'יל"ד בהריון: Hydralazine (ACE inhibitor אסור)',
+ 'יל"ד עמיד לטיפול: Minoxidil',
+ 'יל"ד ופרוסטטה מוגדלת: חוסם אלפא',
+ 'סוכרתי עם אלבומינוריה: ACE inhibitor',
+ 'אי ספיקת לב עם תסמינים: ARNI במקום ACE inhibitor או ARB',
+ 'בצקת ריאות: Furosemide ב-IV',
+ 'גלאוקומה או מחלת הרים: Acetazolamide',
+ 'לחץ תוך גולגולתי: Mannitol',
+ 'תעוקה חדה: Nitroglycerin בתרסיס; לפני מאמץ: טיפול מונע',
+ 'תעוקה עם אסטמה או COPD: CCB במקום חוסם בטא',
+ 'ACS: Aspirin 300 מ"ג לעיסה, Clopidogrel או Prasugrel, Heparin או LMWH',
+ 'SVT חריף: Adenosine',
+ 'טכיקרדיה חדרית: Lidocaine או Amiodarone',
+ 'TdP: Magnesium',
+ 'פרפור או פלפול: Metoprolol, Verapamil, Diltiazem, Digoxin או Amiodarone, ועם נוגדי קרישה'
+]);
+h+=Bx('ארבע מחלות ותרופות שמתבלבלות',[
+ 'Aliskiren (רנין) מול Eplerenone (קולטן Aldosterone): Eplerenone אינו חוסם רנין',
+ 'ACE inhibitor (אנזים) מול ARB (קולטן): ARB פחות שיעול',
+ 'DHP (עורקיקים) מול Non-DHP (לב והולכה)',
+ 'Thiazides (DCT, סידן עולה) מול Loop (TAL, אובדן שמיעה)',
+ 'Esmolol (IV קצר) מול Metoprolol (שכיח)',
+ 'Digoxin (סידן בתא) מול Ivabradine (זרם HCN)',
+ 'Nitrates (Preload) מול CCB (Afterload)',
+ 'Spironolactone (חוסם Aldosterone) מול Triamterene ו-Amiloride (חוסמי תעלת נתרן) *'
+]);
+h+='</div>';
+
+/* 9 highlights */
+h+=S('9. אינטראקציות, התוויות נגד ודגשים');
+h+='<div class="row" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">';
+h+=Bx('שילובים אסורים או מסוכנים',[
+ 'חוסם בטא + Verapamil או Diltiazem: אסור',
+ 'Nitrates + Sildenafil (Viagra): אסור',
+ 'Aliskiren + ACE inhibitor: אסור (שני צעדים נחסמים)',
+ 'ACE inhibitor + ARNI: להפסיק ACE 36 שעות לפני',
+ 'ACE inhibitor + K-sparing: היפרקלמיה',
+ 'Digoxin + Verapamil או Amiodarone: רמת Digoxin עולה, סיכון להרעלה',
+ 'Loop diuretics + Aminoglycosides: אובדן שמיעה',
+ 'Ivabradine + מעכבי CYP3A4: אסור',
+ 'Nifedipine בתעוקה: אסור (טכיקרדיה רפלקסית)'
+]);
+h+=Bx('אוכלוסיות מיוחדות',[
+ 'הריון והנקה: ACE inhibitors אסורים (ARBs כמו ACE *). Hydralazine מתאים. Ivabradine אסור. TZD אסור',
+ 'אסתמה: חוסמי בטא, במיוחד לא סלקטיביים',
+ 'סוכרתיים: חוסמי בטא מסתירים היפוגליקמיה; Thiazides מעלים סוכר',
+ 'שחמת: Acetazolamide אסור',
+ 'אי ספיקת כליות: ACE (היפרקלמיה) ואי ספיקת כליות בהיצרות עורקי כליה',
+ 'פרוסטטה מוגדלת: חוסמי אלפא מועילים',
+ 'אי ספיקת לב: להימנע מ-NSAIDs, Non-DHP, Metformin, TZD, PDE-5, TCA, ואנטי-אריתמיות'
+]);
+h+=Bx('תופעות לוואי מזהות (סימן ⇐ תרופה)',[
+ 'שיעול יבש: ACE inhibitors',
+ 'אנגיואדמה: ACE inhibitors, ARNI, Aliskiren',
+ 'בצקות ברגליים, הסמקה, כאב ראש: DHP',
+ 'עצירות: Verapamil',
+ 'First dose effect: חוסמי אלפא',
+ 'ברדיקרדיה ואסטמה: חוסמי בטא',
+ 'גדילת שיער: Minoxidil. לופוס: Hydralazine',
+ 'גינקומסטיה והפרעות מחזור: Spironolactone',
+ 'אובדן שמיעה: Loop diuretics',
+ 'היפרקלצמיה והיפרגליקמיה: Thiazides',
+ 'כאב ראש פועם: Nitrates',
+ 'טשטוש ראייה והפרעות קצב: Digoxin',
+ 'הבהובי אור: Ivabradine',
+ 'פיברוזיס ריאתי, כבד, ראייה, תריס: Amiodarone',
+ 'סומק ולחץ בחזה: Adenosine',
+ 'אבנים וחמצת: Acetazolamide'
+]);
+h+=Bx('דגשים נוספים',[
+ 'הנוסחאות: CO = SV × HR, MAP = CO × TPR',
+ 'משתנים לפי מקטע: PCT 65-70%, TAL כ-25%, DCT כ-5%, צינור מאסף 1-2%',
+ 'Loop diuretics: לא מתחילים איתו; חשוב באי ספיקה; IV בבצקת ריאות',
+ 'חוסם בטא בבצקת ריאות או באי ספיקה חריפה: לא בטוח (בהמשך ל-ACS)',
+ 'חוסמי בטא: הפסקה הדרגתית (כשבועיים)',
+ 'Amiodarone: אפקט מאוחר כי מחצית חיים של שבועות',
+ 'כל האנטי-אריתמיות יכולות לגרום להפרעת קצב',
+ 'Esmolol: מתאים לחירום (Onset מהיר, פעולה קצרה)',
+ 'Magnesium רק ב-TdP',
+ 'תרופות לשומנים (סטטינים וכו\') לא מופיעות בשקפי הקרדיו'
+]);
+h+='</div>';
+h+='<p class="note">* = תוספת שלי מעבר לשקפים. בשקפים אין הסבר לשיעול ולאנגיואדמה של ACE inhibitors (ברדיקינין) ולא כלול כאן, כי אמרת שזה מעבר לחומר. הסבר הסכנה של Aliskiren עם ACE inhibitor (לחץ נופל והיפרקלמיה) הוא הסקה שלנו. עמודי התמונה (שקפים 20, 35, 81, 94-96, 98) נקראו בשיעורים; בשקפים 50, 53, 55, 62, 72, 84, 85 ו-100 נלמד רק חלק מתוכן התמונה.</p>';
+document.getElementById('w').innerHTML=h;
+
+</script>
+</body>
+</html>
