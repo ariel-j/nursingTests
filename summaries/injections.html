@@ -4,17 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  <script src="../js/theme-init.js"></script>
   <title>הזרקות: תוך‑עורי, תת‑עורי ותוך‑שרירי — סיכום</title>
-  <link rel="preload" href="../fonts/assistant-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/rubik-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/summary.css">
   <script type="module" src="../js/summary.js"></script>
+  <script type="module" src="../js/nav.js"></script>
   <script type="module" src="../js/a11y.js"></script>
+  <script type="module" src="../js/analytics.js"></script>
 </head>
 <body class="summary-page">
   <main class="page wide">
     <nav class="top-nav no-print">
-      <a href="./">→ כל הסיכומים</a>
+      <a href="./?subject=pharmacology-b">→ כל הסיכומים</a>
       <button type="button" class="secondary" data-print>הדפסה / שמירה כ‑PDF</button>
     </nav>
 
@@ -30,6 +33,21 @@
       <span><span class="arrowmark">←</span> <b>גורם ← תוצאה</b> (קוראים מימין לשמאל)</span>
     </div>
   </header>
+
+  <section class="intro" id="inj-intro">
+    <h2>מבוא: על מה כל זה?</h2>
+    <p>הזרקה מכניסה תרופה לשכבה מסוימת של הגוף: בתוך העור, מתחת לעור או בתוך השריר. כל שכבה קובעת את הזווית, את הנפח המרבי ואת מהירות הספיגה.</p>
+    <p>הסיכום עובר על שלוש השכבות, על עקרונות ההזרקה בשריר, על ארבעת האתרים ועל כאב וסיבוכים.</p>
+  </section>
+
+  <section class="glossary" id="inj-glossary">
+    <h2>מילון מונחים</h2>
+    <p class="sec-note">מונחי מפתח בשפה פשוטה. ההסבר המלא בפרקים.</p>
+    <dl class="def"><dt>אפידרמיס <span class="en">(Epidermis)</span></dt><dd>שכבת העור החיצונית ביותר.</dd></dl>
+    <dl class="def"><dt>רוטציה בין אתרים</dt><dd>החלפת מקום ההזרקה בכל פעם, כדי לא לפגוע ברקמה.</dd></dl>
+    <dl class="def"><dt>עצב סיאטי <span class="en">(Sciatic)</span></dt><dd>עצב גדול בגפה התחתונה. הזרקה קרובה אליו עלולה לפגוע ברגל.</dd></dl>
+    <dl class="def"><dt>אבצס <span class="en">(Abscess)</span></dt><dd>מוגלה שנאספת ברקמה, למשל אחרי הזרקה לשריר מנוון.</dd></dl>
+  </section>
 
   <section>
     <h2>1 · שלוש שכבות</h2>
@@ -214,6 +232,7 @@
       <a href="../privacy.html">מדיניות פרטיות</a>
     </nav>
     <p>אתר תרגול עצמאי · ההתקדמות נשמרת בדפדפן שלכם בלבד</p>
+    <p>תוכן לימודי לתרגול בלבד. אינו מהווה ייעוץ רפואי ואינו תחליף לחומרי הקורס.</p>
   </footer>
 </body>
 </html>

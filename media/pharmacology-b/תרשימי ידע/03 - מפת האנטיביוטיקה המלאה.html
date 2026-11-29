@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מפת האנטיביוטיקה המלאה</title>
+<style>
+:root{
+  --bg:#ffffff;--tx:#2c2c2a;--mu:#5f5e5a;--bd:#b4b2a9;--s1:#f7f6f2;
+  --k-bg:#f1efe8;--k-bd:#b4b2a9;--k-tx:#2c2c2a;
+  --g-bg:#e1f5ee;--g-bd:#0f6e56;--g-tx:#085041;
+  --p-bg:#eeedfe;--p-bd:#534ab7;--p-tx:#3c3489;
+  --y-bg:#faeeda;--y-bd:#854f0b;--y-tx:#633806;
+  --r-bg:#fcebeb;--r-bd:#a32d2d;--r-tx:#791f1f;
+  --b-bg:#e6f1fb;--b-bd:#185fa5;--b-tx:#0c447c;
+  --t-bg:#eaf3de;--t-bd:#3b6d11;--t-tx:#27500a;
+}
+@media (prefers-color-scheme:dark){
+:root{
+  --bg:#1f1f1d;--tx:#ececE6;--mu:#b4b2a9;--bd:#5f5e5a;--s1:#2a2a27;
+  --k-bg:#2c2c2a;--k-bd:#6b6a64;--k-tx:#ececE6;
+  --g-bg:#04342c;--g-bd:#5dcaa5;--g-tx:#9fe1cb;
+  --p-bg:#26215c;--p-bd:#afa9ec;--p-tx:#cecbf6;
+  --y-bg:#412402;--y-bd:#ef9f27;--y-tx:#fac775;
+  --r-bg:#501313;--r-bd:#f09595;--r-tx:#f7c1c1;
+  --b-bg:#042c53;--b-bd:#85b7eb;--b-tx:#b5d4f4;
+  --t-bg:#173404;--t-bd:#97c459;--t-tx:#c0dd97;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.55}
+.page{max-width:1100px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:22px;font-weight:600;margin:6px 0 4px}
+h2{font-size:17px;font-weight:600;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+.sub{color:var(--mu);font-size:13px;margin:0 0 14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;font-size:12px}
+.legend span{padding:2px 10px;border-radius:12px;border:1px solid}
+.row{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.n{border:1px solid var(--k-bd);border-radius:8px;padding:8px 6px;text-align:center;background:var(--k-bg);color:var(--k-tx)}
+.n b{display:block;font-weight:600;font-size:14px}
+.n small{display:block;font-size:12px;opacity:.9}
+.k{background:var(--k-bg);border-color:var(--k-bd);color:var(--k-tx)}
+.g{background:var(--g-bg);border-color:var(--g-bd);color:var(--g-tx)}
+.p{background:var(--p-bg);border-color:var(--p-bd);color:var(--p-tx)}
+.y{background:var(--y-bg);border-color:var(--y-bd);color:var(--y-tx)}
+.r{background:var(--r-bg);border-color:var(--r-bd);color:var(--r-tx)}
+.b{background:var(--b-bg);border-color:var(--b-bd);color:var(--b-tx)}
+.t{background:var(--t-bg);border-color:var(--t-bd);color:var(--t-tx)}
+.row>div{display:flex;flex-direction:column;min-width:0}
+.d{border:1px solid var(--bd);border-radius:8px;padding:8px;font-size:12.5px;background:var(--s1);text-align:right;flex:1}
+.d p{margin:0 0 5px}.d p:last-child{margin:0}
+.ar{text-align:center;color:var(--mu);font-size:18px;line-height:1.2;margin:3px 0}
+.root{max-width:380px;margin:0 auto}
+.note{font-size:12px;color:var(--mu);margin-top:12px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:760px}
+th,td{border:1px solid var(--bd);padding:6px 8px;text-align:right;vertical-align:top}
+th{background:var(--k-bg);font-weight:600;position:sticky;top:0}
+td.gp{color:var(--b-tx);font-weight:600}
+td.gn{color:var(--r-tx);font-weight:600}
+tr.grp td{background:var(--s1);font-weight:600;text-align:center}
+ul.l{margin:0;padding:0 18px 0 0}
+ul.l li{margin:0 0 5px}
+.box{border:1px solid var(--bd);border-radius:8px;padding:10px 12px;background:var(--s1)}
+.box h3{margin:0 0 6px;font-size:14px;font-weight:600}
+bdi{unicode-bidi:isolate}
+@media print{.page{max-width:none}h2{break-after:avoid}.row>div,tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>מפת האנטיביוטיקה המלאה</h1>
+<p class="sub">המשך לתרשים הזרימה מ-20.11. מחצית ראשונה: עקרונות ודופן התא. מחצית שנייה: ריבוזום, DNA ו-RNA, חומצה פולית וממברנה. בסוף: טבלת חיידקים ורשימת דגשים.</p>
+<div class="legend">
+<span class="g">דופן התא</span><span class="p">ריבוזום</span><span class="b">DNA ו-RNA</span><span class="t">חומצה פולית</span><span class="y">ממברנה ורעילות</span><span class="r">עמידות</span>
+</div>
+<p class="note" style="margin-top:4px">* = תוספת שלי מעבר לשקפים. מה שלא מסומן נלקח מהשקפים. שחפת, פטריות ונגיפים ייכנסו אחרי שנלמד אותם.</p>
+<div id="w"></div>
+</div>
+<script>
+function T(s){return s.replace(/([A-Za-z0-9][A-Za-z0-9\-\.\/()'’,+ ]*[A-Za-z0-9)])/g,'<bdi>$1</bdi>');}
+const C=(cls,t,s,ls)=>'<div><div class="n '+cls+'"><b>'+T(t)+'</b>'+(s?'<small>'+T(s)+'</small>':'')+'</div><div class="ar">↓</div><div class="d">'+ls.map(x=>'<p>'+T(x)+'</p>').join('')+'</div></div>';
+const R=(cols)=>'<div class="row">'+cols.join('')+'</div>';
+const A='<div class="ar">↓</div>';
+const H=(cls,t,s)=>'<div class="n root '+cls+'"><b>'+T(t)+'</b>'+(s?'<small>'+T(s)+'</small>':'')+'</div>';
+const S=(t)=>'<h2>'+T(t)+'</h2>';
+let h='';
+
+/* ===== 1. map ===== */
+h+=S('1. מפת המנגנונים: איך כל קבוצה פוגעת בחיידק');
+h+=H('k','אנטיביוטיקות','חומר נגד חיידקים')+A;
+h+=R([
+C('g','דופן התא','חוסמות בנייה',['Beta-lactams','Glycopeptides (Vancomycin)','פירוט בחלק 3']),
+C('y','ממברנה','פוגעות בשלמות',['Polymyxins (Colistin)','Daptomycin','Bacitracin']),
+C('p','סינתזת חלבון','ריבוזום 30S / 50S',['ברובן הפיך, בקטריוסטטיות','חריג: Aminoglycosides, בלתי הפיך ובקטריצידי','פירוט בחלק 4']),
+C('b','DNA ו-RNA','',['Quinolones','Rifamycins','Metronidazole, Nitrofurantoin']),
+C('t','חומצה פולית','',['Sulfonamides','Trimethoprim','פירוט בחלק 6'])
+]);
+
+/* ===== 2. principles recap ===== */
+h+=S('2. עקרונות: החיידק והתרופה (תקציר מהתרשים הקודם)');
+h+=R([
+C('k','סוג ההרג','',['בקטריוסטטית: עוצרת התרבות, MIC ≠ MBC','בקטריוצידית: הורגת, MIC ≈ MBC']),
+C('k','תלוית זמן','פיק מעל MIC',['לתת כמה פעמים ביום','Beta-lactams','Macrolides','Clindamycin']),
+C('k','תלוית ריכוז','פיק גבוה',['מספיק פעם ביום, מעקב כליות','Aminoglycosides','Quinolones','Amphotericin B','Daptomycin']),
+C('r','עמידות','3 מנגנונים כלליים',['אנזים שמפרק את התרופה','מטרה ששונתה','משאבת Efflux']),
+C('y','הריון','',['B: Penicillins, Cephalosporins, Macrolides, Aztreonam, Clindamycin, Vancomycin','C: Imipenem, Clarithromycin, Chloramphenicol, Quinolones','D: Aminoglycosides, Tetracyclines'])
+]);
+
+/* ===== 3 -> 4 cell wall ===== */
+h+=S('3. דופן התא (פירוט מלא מהתרשים הקודם)');
+h+=H('g','אנטיביוטיקות שפוגעות בדופן התא')+A;
+h+=R([
+C('g','Beta-lactams','טבעת בטא לקטם',['חוסמות PBP וחיבור אבני הדופן','בקטריוצידיות, תלויות זמן','תופעה משותפת: אלרגיה','אלרגיה צולבת עם צפאלוספורינים: 5-10%']),
+C('p','Glycopeptides','Vancomycin',['נקשרת ל-D-Ala-D-Ala, בלתי הפיך','גרם חיובי בלבד, טיפול בחירה נגד MRSA ו-Staph epidermidis','בפה: טיפול בחירה ב-C. difficile חמור, כי לא נספגת','Red man syndrome במתן מהיר; מתן איטי מונע *','פגיעה בשמיעה ובכליות, מעקב רמות'])
+]);
+h+=A+H('g','Beta-lactams: עמידות ומעכבים')+A;
+h+=R([
+C('r','עמידות','4 מנגנונים',['Beta-lactamase חותך את הטבעת','PBP ששונה: MRSA','חדירות נמוכה דרך הקרום החיצוני (גרם שלילי)','משאבות Efflux','ESBL: אנזים מורחב, המעכבים לא עוצרים אותו']),
+C('g','מעכבי Beta-lactamase','',['Clavulanic acid, Sulbactam, Tazobactam','משולבים עם: Amoxicillin, Ampicillin, Piperacillin, Ticarcillin','מרחיבים כיסוי','לא עוזרים מול ESBL']),
+C('g','אלרגיה לפניצילין','',['מיידית: אנפילקסיה, בצקת, קוצר נשימה','מואצת: אורטיקריה, ברונכוספזם','מאוחרת: פריחה','עוד: דלקת כליה, serum sickness, חום, ירידה בטסיות, המוליזה'])
+]);
+h+=A+H('g','ארבע משפחות')+A;
+h+=R([
+C('g','Penicillins','פניצילינים',['טבעיים: Penicillin G (IV), Benzathine G (IM), Penicillin V (PO). בעיקר גרם חיובי, רגישים לאנזים','עמידים לאנזים: Oxacillin, Dicloxacillin, Cloxacillin, Methicillin. נגד Staph','Aminopenicillins: Ampicillin (IV), Amoxicillin (PO). Strep, Enterococci, Listeria, E. coli מהקהילה. כיסוי גרוע ל-Staph','נגד Pseudomonas: Piperacillin, Ticarcillin, Carbenicillin, Mezlocillin','סילוק בכליות: מורידים מינון']),
+C('g','Cephalosporins','צפאלוספורינים',['כלל: ככל שהדור עולה, יותר גרם שלילי ופחות חיובי (דור 4 חריג) *','דור 1: Cefazolin (IV/IM), Cephalexin (PO). גרם חיובי, E. coli מהקהילה. עור, ניתוחים, שתן','דור 2: Cefuroxime, Cefaclor. Hemophilus, E. coli, Klebsiella, Moraxella. נשימה, אוזניים, שתן','דור 3: Ceftriaxone, Cefotaxime: חודרות ל-CSF, קרום המוח וגונוריאה. Ceftazidime: Pseudomonas','דור 4: Cefepime, רחב כולל Pseudomonas','דור 5: Ceftobiprole, כולל MRSA','לא מכסות: Listeria, אטיפיים (Chlamydia, Mycoplasma, Legionella), Enterococci','Ceftriaxone: משקע בדרכי המרה']),
+C('g','Carbapenems','קרבפנמים',['Imipenem (עם Cilastatin, מגינה עליו מפירוק בכליה *), Meropenem, Ertapenem','הכי רחב: חיובי, שלילי ואנאירובים','רק בווריד','תופעות: פריחה, הקאות, שלשול, פרכוסים (Imipenem יותר, ובכליה פגועה)']),
+C('g','Aztreonam','מונובקטם',['גרם שלילי בלבד, כולל Pseudomonas','אין אלרגיה צולבת עם פניצילין: אפשר באנפילקסיס לפניצילין','רק בווריד','חלש מול ESBL'])
+]);
+
+/* ===== 4 -> protein ===== */
+h+=S('4. סינתזת חלבון: הריבוזום');
+h+=H('p','ריבוזום = 30S + 50S','חוסמות קריאת mRNA ויצירת פוליפפטידים. רובן בקטריוסטטיות, חוץ מ-Aminoglycosides')+A;
+h+=R([
+C('p','30S','',['Aminoglycosides','Tetracyclines']),
+C('p','50S','',['Macrolides','Clindamycin','Chloramphenicol','Linezolid']),
+]);
+h+=A+H('p','איפה בדיוק כל אחת פוגעת (שקף 92)')+A;
+h+=R([
+C('p','Aminoglycosides','30S',['ה-mRNA נקרא לא נכון, החלבון שגוי']),
+C('p','Tetracyclines','30S',['ה-tRNA נחסם, לא נוצר חלבון']),
+C('p','Chloramphenicol','50S',['חיבור הקשר הפפטידי נחסם']),
+C('p','Macrolides (Erythromycin)','50S',['הריבוזום לא מתקדם לאורך ה-mRNA (translocation)']),
+C('p','Oxazolidinones (Linezolid)','50S',['מונעות את התחלת הסינתזה (initiation)'])
+]);
+
+h+=A+H('p','30S: Aminoglycosides ו-Tetracyclines')+A;
+h+=R([
+C('p','Aminoglycosides','Gentamicin, Amikacin, Streptomycin, Neomycin',[
+ 'קישור בלתי הפיך ל-30S, בקטריצידיות. נכנסות דרך פורינים והממברנה הפנימית',
+ 'Gentamicin: הזולה. Amikacin: יקרה, פחות עמידות. Neomycin: עור או פה לפני ניתוח בטן. Streptomycin: שחפת',
+ 'תלויות ריכוז: בדרך כלל פעם ביום (באנדוקרדיטיס 3 פעמים ביום), אפקט פוסט-אנטיביוטי, פינוי כלייתי, בעיקר IV',
+ 'כיסוי: גרם שלילי: E. coli, Klebsiella, Proteus, Enterobacter, Pseudomonas. לא אנאירובים',
+ 'סינרגיה עם Beta-lactams נגד Enterococci',
+ 'שימוש: דרכי שתן, ספסיס גרם שלילי, חום בנויטרופניה, אנדוקרדיטיס, שחפת, משחות לעור',
+ 'תופעות: וסטיבולרית (ורטיגו), כוכליארית (שמיעה), כליות, עצב-שריר (מיאסטניה גרביס). מעקב כליות ורמות',
+ 'עמידות: אנזימים שמשנים את התרופה (Acetylase, Phosphorylase), בפלסמיד; גם מוטציה באתר הקישור'
+]),
+C('p','Tetracyclines','Tetracycline, Doxycycline, Minocycline',[
+ 'קישור הפיך ל-30S, חוסם את ה-tRNA. בקטריוסטטיות',
+ 'כיסוי: Rickettsia, Coxiella burnetii (Q fever), Mycoplasma, Chlamydia, Corynebacterium, אקנה, מלריה, וגם קוקים גרם חיוביים (Pneumococcus) וגרם שליליים',
+ 'תופעות: כיב בושט (pill esophagitis): לקחת עם 2 כוסות מים ולא לשכב 30 דקות',
+ 'רגישות לשמש',
+ 'נזק כבדי, בעיקר בהריון (טרטוגנית, Class D)',
+ 'עד גיל 8: שינוי צבע שיניים',
+ 'עמידות: Efflux pumps',
+ 'אסור עם חלב, ברזל ואנטיציד: מונע ספיגה *'
+])
+]);
+
+h+=A+H('p','50S: Macrolides, Clindamycin, Chloramphenicol, Linezolid')+A;
+h+=R([
+C('p','Macrolides','Erythromycin, Roxithromycin, Clarithromycin, Azithromycin',[
+ 'קישור הפיך ל-50S, מעכב tRNA. בקטריוסטטיות',
+ 'נשימתיים: Haemophilus, Legionella (Azithromycin), Mycoplasma, Chlamydia, שעלת (B. pertussis)',
+ 'תחליף לפניצילין נגד Streptococci באלרגיה',
+ 'Erythromycin: Strep, H. influenzae, סיפיליס, Mycoplasma, Legionella, שעלת',
+ 'Roxithromycin: נספג טוב יותר, מחצית חיים ארוכה, מועדף בפה',
+ 'Clarithromycin: רחב יותר, כולל MAC בחולי AIDS ו-H. pylori',
+ 'Azithromycin: מחצית חיים ארוכה מאוד, 3-5 ימים. יעילה נגד Hemophilus, Chlamydia, Legionella, חלק מהגרם שליליים',
+ 'ספיגה פומית טובה, פיזור טוב (ריאות, פרוסטטה), חדירה ירודה ל-CSF, מטבוליזם כבדי',
+ 'תופעות: כאבי בטן, הארכת QT (הפרעות קצב), כבד, עיכוב CYP450 (בעיקר Erythromycin): מעלה Digoxin ו-Warfarin',
+ 'עמידות: Efflux pump (75% באריתרומיצין), מתילציה באתר הקישור, אנזימים בפלסמיד'
+]),
+C('p','Clindamycin','Lincosamides',[
+ 'קישור ל-50S, בקטריוסטטית. פומי או IV, ספיגה מצוינת',
+ 'חדירה טובה לרקמות רכות, מורסות ועצמות. חדירה נמוכה ל-CSF',
+ 'שימוש: Streptococci, Staph, אנאירובים כולל B. fragilis, Toxoplasma, זיהומי בטן, רקמות רכות, עצם, מורסות, דלקת ריאות שאיפה',
+ 'תופעות: שלשול (2-20%), Pseudomembranous enterocolitis (עד 10%). כל אנטיביוטיקה יכולה לגרום ל-C. difficile',
+ 'פריחה, דיכוי מח עצם (לא שכיח)'
+]),
+C('p','Chloramphenicol','',[
+ 'קישור הפיך ל-50S',
+ 'כיסוי: Strep, Staph (עור), H. influenzae ו-N. meningitidis (מנינגיטיס), Salmonella typhi, אנאירובים כולל B. fragilis ו-Clostridium. משחה לעור ועיניים',
+ 'בקטריוסטטית, אבל בקטריצידית נגד Strep, Hemophilus ומנינגוקוק',
+ 'מטבוליזם כבדי. אין צורך בהתאמת מינון בכליה',
+ 'תופעות: דיכוי מח עצם (תלוי מינון, הפיך), אנמיה אפלסטית (נדיר), עור',
+ 'Gray baby syndrome ביילודים: אין קשירה בכבד. ציאנוזיס, ל"ד נמוך',
+ 'Jarisch-Herxheimer: חום, צמרמורת, ל"ד נמוך, פריחה כתגובה להרס חיידקים (סיפיליס)'
+]),
+C('p','Linezolid','Oxazolidinones',[
+ 'מעכבת התחלת סינתזה ב-50S',
+ 'נגד גרם חיוביים עמידים (כמו Daptomycin)',
+ 'בקטריוסטטית (Daptomycin בקטריצידית)',
+ 'אפשר בפה (Daptomycin רק IV)'
+])
+]);
+
+/* ===== 5 DNA RNA ===== */
+h+=S('5. DNA ו-RNA');
+h+=H('b','עיכוב סינתזת חומצות גרעין','Quinolones, Rifamycins, Imidazoles')+A;
+h+=R([
+C('b','Quinolones','Ciprofloxacin, Ofloxacin, Moxifloxacin, Levofloxacin',[
+ 'Ciprofloxacin, Ofloxacin: גרם שלילי כולל Pseudomonas. התרופה היחידה בפה נגד Pseudomonas',
+ 'תוך-תאיים: Chlamydia, Mycoplasma, Legionella. דלקת ריאות אטיפית',
+ 'Streptococci: פעילות מוגבלת, Staph: תלוי',
+ 'Respiratory (Moxifloxacin, Levofloxacin): רחבות יותר, גרם חיוביים, Pneumococcus, Staph, וגם שחפת',
+ 'שימוש: דרכי שתן, גסטרואנטריטיס (Salmonella, Shigella, traveler’s diarrhea), פרוסטטיטיס, נשימה, עצמות (לרוב לא לבד). עמידות גבוהה בשנים האחרונות',
+ 'תלויות ריכוז. ספיגה מצוינת: פומי = IV. פינוי כלייתי וגם כבדי',
+ 'תופעות: בחילות, כאב ראש, סחרחורת, הלוצינציות, פריחה, כאבי מפרקים, פגיעה בגידים, הארכת QT',
+ 'לא מומלצות בהריון והנקה (חשש לסחוס)',
+ 'אסור עם חלב, ברזל ואנטיציד: מונע ספיגה *'
+]),
+C('b','Rifamycins','Rifampin (Rifampicin), Rifabutin',[
+ 'קישור ל-RNA polymerase. ה-RNA polymerase ביונקים לא רגיש',
+ 'גרם חיוביים טוב. מסייעת להשמיד Staph מגופים זרים, בתוספת ולא לבד',
+ 'פעילה נגד Mycobacteria: מרכיב חשוב בטיפול בשחפת',
+ 'תופעות: צבע כתום בשתן ובנוזלי גוף, פריחה, GI, הפטיטיס',
+ 'משרה CYP3A / P450: מפחיתה רמות של Clarithromycin, Fluconazole, Ritonavir, Indinavir, Digoxin, Verapamil, Warfarin, גלולות למניעה, Phenytoin'
+]),
+C('b','Metronidazole','Nitroimidazoles',[
+ 'פותחה נגד פרוטוזואה: Trichomonas vaginalis, Entamoeba histolytica',
+ 'יעילה ביותר נגד אנאירובים: מורסות בטן, H. pylori, C. difficile',
+ 'אמבה (מורסה, גסטרואנטריטיס), Giardia, Trichomonas',
+ 'ספיגה טובה, מטבוליזם כבדי',
+ 'תופעות: טעם מתכתי, כאבי בטן, סחרחורת, נוירופתיה פריפרית, דיכוי מח עצם (לא שכיח)',
+ 'אסור אלכוהול: התרופה חוסמת פירוק של חומר רעיל מהאלכוהול *'
+]),
+C('b','Nitrofurantoin','',[
+ 'חומר סינתטי. אנזימי החיידק מחזרים אותו לתוצרים קצרי חיים שגורמים לשברים ב-DNA',
+ 'טיפול מקובל בדלקת שתן מהקהילה, בעיקר גרם שליליים',
+ 'אסורה ב-G6PD',
+ 'פועלת בעיקר בשתן, כי מופרשת ישירות אליו *'
+])
+]);
+
+/* ===== 6 folate ===== */
+h+=S('6. חומצה פולית');
+h+=H('t','Trimethoprim + Sulfonamides','Sulfamethoxazole + Trimethoprim = TMP-SMX')+A;
+h+=R([
+C('t','איך זה עובד','',[
+ 'חיידקים מייצרים חומצה פולית בעצמם, לצורך פורינים ו-DNA',
+ 'יונקים צורכים אותה מהמזון, לכן התרופה פוגעת בהם פחות',
+ 'כל אחת לבדה בקטריוסטטית, השילוב בקטריצידי וסינרגיסטי',
+ 'חוסמות שני שלבים בשרשרת, לכן גם פחות עמידות *'
+]),
+C('t','כיסוי ושימוש','',[
+ 'גרם חיוביים (Strep, Staph) וגרם שליליים',
+ 'PCP (Pneumocystis jirovecii): פטרייה, דלקת ריאות מסכנת חיים במדוכאי חיסון. טיפול ומניעה',
+ 'דלקת שתן, פרוסטטיטיס, אוסטאומיליטיס',
+ 'לא מכסה: Mycoplasma, Chlamydia, אנאירובים, Pseudomonas'
+]),
+C('y','תופעות לוואי','',[
+ 'G6PD deficiency: המוליזה',
+ 'רגישות יתר',
+ 'דיכוי מח עצם',
+ 'פגיעה כלייתית',
+ 'היפרקלמיה (אשלגן גבוה)',
+ 'Kernicterus ביילודים'
+])
+]);
+
+/* ===== 7 membrane ===== */
+h+=S('7. ממברנה');
+h+=H('y','פגיעה בשלמות הממברנה','Polymyxins, Daptomycin, Bacitracin')+A;
+h+=R([
+C('y','Polymyxins','Colistin',[
+ 'פוגעות בממברנה החיצונית והציטופלסמתית של גרם שליליים: Acinetobacter, Pseudomonas',
+ 'אין פעילות נגד גרם חיוביים',
+ 'תופעת לוואי: פגיעה כלייתית. פינוי כלייתי'
+]),
+C('y','Daptomycin','Lipopeptides',[
+ 'נקשרת לממברנה, גורמת לדפולריזציה, מעכבת חלבון, DNA ו-RNA ומשמידה את התא. בקטריצידית',
+ 'זיהומי עור ורקמות רכות בגרם חיוביים: MSSA, MRSA, Streptococci, Enterococci כולל עמידים ל-Vancomycin',
+ 'לא מכסה גרם שליליים!',
+ 'רק IV (Linezolid גם בפה)'
+]),
+C('y','זוגות להפרדה','',[
+ 'Colistin: גרם שלילי בלבד. Daptomycin: גרם חיובי בלבד',
+ 'Daptomycin בקטריצידית, Linezolid בקטריוסטטית',
+ 'ממברנה (Daptomycin, Colistin) מול דופן (Vancomycin, Beta-lactams): מנגנון אחר, לא להתבלבל'
+])
+]);
+h+=A+H('k','בהמשך: שחפת, פטריות, נגיפים ו-HIV','יתווספו אחרי שנלמד אותם')+A;
+
+/* ===== 8 bacteria table ===== */
+h+=S('8. טבלת החיידקים');
+h+='<p class="sub">צביעת גרם והחיידקים עצמם מהשקף על סיווג החיידקים. טור החמצן הוא ידע כללי ולא מהשקפים *. התרופות לפי מה שנלמד בשקפים; מה שלא מהשקפים מסומן *.</p>';
+const G=(name,desc,gram,o2,drugs)=>'<tr><td>'+T(name)+'</td><td>'+T(desc)+'</td><td class="'+(gram==='+'?'gp':gram==='-'?'gn':'')+'">'+(gram==='+'?'חיובי':gram==='-'?'שלילי':gram)+'</td><td>'+T(o2)+'</td><td>'+drugs.split('; ').map(T).join('<br>')+'</td></tr>';
+const GR=(t)=>'<tr class="grp"><td colspan="5">'+T(t)+'</td></tr>';
+let tb='<div class="tw"><table><thead><tr><th>חיידק</th><th>הסבר קצר</th><th>גרם</th><th>חמצן *</th><th>תרופות מתאימות</th></tr></thead><tbody>';
+tb+=GR('קוקים גרם חיוביים');
+tb+=G('Staph. aureus (MSSA)','מזהם עור, מורסות, עצם, גופים זרים','+','אירוב / פקולטטיבי','Oxacillin, Dicloxacillin, Cloxacillin; Cefazolin; Clindamycin; Vancomycin; Daptomycin; Linezolid. Rifampin רק כתוספת בגוף זר');
+tb+=G('MRSA','Staph עמיד לבטא-לקטמים: PBP ששונה','+','אירוב / פקולטטיבי','Vancomycin (בחירה), Daptomycin, Linezolid, צפאלוספורין דור 5 (Ceftobiprole)');
+tb+=G('Staph. epidermidis','חי על העור, מזהם גופים זרים וקטטרים','+','אירוב / פקולטטיבי','Vancomycin (בחירה); Rifampin כתוספת בגוף זר');
+tb+=G('Streptococci (כולל S. pneumoniae)','גרון, ריאות, עור, קרום המוח','+','פקולטטיבי','Penicillins טבעיים, Aminopenicillins, Cephalosporins, Macrolides ו-Clindamycin באלרגיה, Respiratory Quinolones, Tetracyclines (Pneumococcus), TMP-SMX');
+tb+=G('Enterococci','מעי, דרכי שתן, אנדוקרדיטיס','+','פקולטטיבי','Ampicillin או Amoxicillin; Ampicillin + Gentamicin באנדוקרדיטיס; Vancomycin אם עמיד לאמפיצילין; Daptomycin או Linezolid גם נגד עמידים ל-Vancomycin. Cephalosporins לא מכסות');
+tb+=GR('קוקים גרם שליליים');
+tb+=G('N. meningitidis','מנינגוקוק: דלקת קרום המוח','-','אירוב','Ceftriaxone, Cefotaxime (חודרות ל-CSF); Chloramphenicol');
+tb+=G('N. gonorrhoeae','גונוריאה','-','אירוב','Ceftriaxone');
+tb+=G('Moraxella catarrhalis','דרכי נשימה ואוזניים','-','אירוב','Cefuroxime (דור 2); Azithromycin, Clarithromycin');
+tb+=GR('מתגים גרם חיוביים');
+tb+=G('Listeria monocytogenes','מתג גרם חיובי. דרך מזון, מסוכן בהריון ובמדוכאי חיסון *','+','פקולטטיבי','Ampicillin או Amoxicillin. Cephalosporins לא מכסות');
+tb+=G('Clostridium difficile','שלשול אחרי אנטיביוטיקה, Pseudomembranous colitis','+','אנאירוב קפדני','Vancomycin בפה (בחמור), Metronidazole. Clindamycin גורמת לו');
+tb+=G('Clostridium (אחרים)','מצבי אנאירוב ברקמות','+','אנאירוב קפדני','Clindamycin, Chloramphenicol');
+tb+=G('Corynebacterium','מתג גרם חיובי','+','אירוב','Tetracyclines (לפי השקף)');
+tb+=G('Bacillus','מתג גרם חיובי, מופיע בשקף הסיווג','+','אירוב','אין טיפול ספציפי בשקפים');
+tb+=GR('מתגים גרם שליליים');
+tb+=G('E. coli','הכי שכיח בדלקת שתן מהקהילה, מעי','-','פקולטטיבי','דור 1 (Cefazolin, Cephalexin), Amoxicillin, Nitrofurantoin, TMP-SMX, Quinolones, Aminoglycosides, דור 2-3');
+tb+=G('Klebsiella, Proteus, Enterobacter, Serratia, Citrobacter, Yersinia','משפחת Enterobacteriaceae, מעי ודרכי שתן','-','פקולטטיבי','Aminoglycosides, Cephalosporins דור 2-3 (Klebsiella: דור 2), Quinolones. ESBL: המעכבים ו-Aztreonam לא עוזרים (Carbapenems בדרך כלל *)');
+tb+=G('Salmonella, Shigella','גסטרואנטריטיס, Salmonella typhi: טיפוס','-','פקולטטיבי','Quinolones (גם traveler’s diarrhea); Chloramphenicol ל-S. typhi');
+tb+=G('Pseudomonas aeruginosa','אופורטוניסט, זיהומים נוזוקומיאליים','-','אירוב','Piperacillin ושאר Anti-Pseudomonal, Ceftazidime, Cefepime, Aztreonam, Aminoglycosides, Ciprofloxacin (היחידה בפה), Colistin');
+tb+=G('Acinetobacter','נוזוקומיאלי, עמיד','-','אירוב','Colistin');
+tb+=G('Stenotrophomonas','נוזוקומיאלי, מופיע בשקף הסיווג','-','אירוב','אין טיפול בשקפים (TMP-SMX בדרך כלל *)');
+tb+=G('Haemophilus influenzae','נשימה, אוזניים, קרום המוח','-','פקולטטיבי','Cefuroxime, Ceftriaxone, Azithromycin, Chloramphenicol, Ureidopenicillins');
+tb+=G('Legionella','דלקת ריאות אטיפית, תוך-תאי','-','אירוב','Azithromycin ו-Macrolides, Quinolones. Beta-lactams לא מכסות');
+tb+=G('Bordetella pertussis','שעלת','-','אירוב','Macrolides (Erythromycin, Azithromycin)');
+tb+=G('Helicobacter pylori','כיב קיבה','-','מיקרואירופילי *','Clarithromycin, Metronidazole');
+tb+=G('Campylobacter','שלשול','-','מיקרואירופילי *','Macrolides (Erythromycin, Azithromycin, Clarithromycin)');
+tb+=G('Bacteroides fragilis','אנאירוב עיקרי במעי, מורסות בטן','-','אנאירוב קפדני','Metronidazole, Clindamycin, Chloramphenicol, Carbapenems');
+tb+=GR('חיידקים אטיפיים ואחרים');
+tb+=G('Mycoplasma','קטן, בלי דופן תא, לכן Beta-lactams לא עוזרות *','לא נצבע *','פקולטטיבי *','Macrolides, Tetracyclines, Quinolones. TMP-SMX לא מכסה');
+tb+=G('Chlamydia','תוך-תאי','לא נצבע *','תוך-תאי','Macrolides, Tetracyclines, Quinolones. TMP-SMX ו-Cephalosporins לא מכסים');
+tb+=G('Rickettsia, Coxiella burnetii (Q fever)','תוך-תאיים','לא נצבע *','תוך-תאי','Tetracyclines (Doxycycline)');
+tb+=G('Treponema pallidum (סיפיליס)','ספירוכטה','לא נצבע *','אירוב / מיקרואירופילי *','Erythromycin (לפי השקף), פניצילין *. אפשרית Jarisch-Herxheimer');
+tb+=G('Mycobacteria (שחפת, MAC)','דופן שעוותית, לא נצבע בגרם *','לא נצבע *','אירוב','Rifampin ו-Quinolones נשימתיות; Streptomycin; MAC בחולי AIDS: Clarithromycin. שחפת מלאה בהמשך');
+tb+='</tbody></table></div>';
+tb+='<p class="note">לא חיידקים: Pneumocystis jirovecii היא פטרייה (TMP-SMX). Trichomonas, Entamoeba histolytica ו-Giardia הם פרוטוזואה (Metronidazole).</p>';
+h+=tb;
+
+/* ===== 9 interactions / highlights ===== */
+h+=S('9. אינטראקציות, התוויות נגד ודגשים');
+const L=(arr)=>'<ul class="l">'+arr.map(x=>'<li>'+T(x)+'</li>').join('')+'</ul>';
+const Bx=(t,arr)=>'<div class="box"><h3>'+T(t)+'</h3>'+L(arr)+'</div>';
+h+='<div class="row" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">';
+h+=Bx('אינטראקציות בין תרופות',[
+ 'Rifampin משרה CYP450 ומפחיתה: Clarithromycin, Fluconazole, Ritonavir, Indinavir, Digoxin, Verapamil, Warfarin, גלולות, Phenytoin',
+ 'Erythromycin מעכב CYP450 ומעלה: Digoxin ו-Warfarin. הפוך מ-Rifampin!',
+ 'Macrolides ו-Quinolones: הארכת QT, הפרעות קצב',
+ 'Aminoglycosides ו-Vancomycin: שתיהן פוגעות בשמיעה ובכליות, מעקב רמות',
+ 'TMP-SMX: היפרקלמיה, פגיעה כלייתית. בשילוב עם תרופות שמעלות אשלגן (ACE inhibitors, Spironolactone) זהירות *',
+ 'Ampicillin + Gentamicin: סינרגיה נגד Enterococci. Ampicillin פוגעת בדופן ו-Gentamicin נכנסת',
+ 'Tetracyclines ו-Quinolones עם חלב, ברזל, אנטיציד: ספיגה נפגעת *',
+ 'Ritonavir ו-Indinavir הם מעכבי פרוטאז של HIV, נלמד אותם בהמשך'
+]);
+h+=Bx('אוכלוסיות מיוחדות',[
+ 'יילודים: Chloramphenicol (Gray baby), Sulfonamides ו-TMP-SMX (Kernicterus)',
+ 'ילדים עד גיל 8: Tetracyclines (שיניים)',
+ 'הריון: Tetracyclines ו-Aminoglycosides Class D. Quinolones לא מומלצות (סחוס). Beta-lactams, Macrolides, Clindamycin, Vancomycin Class B',
+ 'קשישים וכליה חלשה: Penicillins, Cephalosporins, Carbapenems מצטברות, פרכוסים (Imipenem בעיקר)',
+ 'חסר G6PD: Sulfonamides, TMP-SMX, Nitrofurantoin',
+ 'מיאסטניה גרביס: Aminoglycosides (עצב-שריר)',
+ 'אלרגיה לפניצילין: חפיפה 5-10% עם Cephalosporins; Aztreonam ללא אלרגיה צולבת; Macrolides תחליף',
+ 'כבד: Rifampin (הפטיטיס), Tetracyclines (נזק כבדי בהריון), Macrolides ו-Clindamycin (בדיקות כבד)'
+]);
+h+=Bx('דגשים שחוזרים במבחן',[
+ 'Aminoglycosides: בקטריצידיות (החריג בריבוזום), תלויות ריכוז, פעם ביום, מעקב כליות ושמיעה, לא פעילות נגד אנאירובים',
+ 'ה-Quinolone היחידה בפה נגד Pseudomonas: Ciprofloxacin',
+ 'MRSA: Vancomycin (בחירה), Daptomycin, Linezolid, Ceftobiprole',
+ 'Vancomycin: בפה לא נספגת, לכן טובה רק נגד C. difficile בפה',
+ 'Beta-lactams לא פועלות על Mycoplasma, Chlamydia, Legionella (אטיפיים): Macrolides, Tetracyclines, Quinolones',
+ 'Daptomycin רק גרם חיובי ורק IV; Colistin רק גרם שלילי',
+ 'Linezolid בקטריוסטטית ובפה; Daptomycin בקטריצידית ו-IV',
+ 'מי תלויה בזמן: Beta-lactams, Macrolides, Clindamycin. מי תלויה בריכוז: Aminoglycosides, Quinolones, Daptomycin',
+ 'ESBL: מעכבי Beta-lactamase ו-Aztreonam לא עוזרים',
+ 'Metronidazole: אנאירובים ופרוטוזואה, טעם מתכתי, נוירופתיה. Nitrofurantoin: שתן בלבד, אסורה ב-G6PD'
+]);
+h+=Bx('תופעות לוואי מזהות (סימן ⇐ תרופה)',[
+ 'שתן כתום: Rifampin',
+ 'Red man syndrome: Vancomycin במתן מהיר',
+ 'Gray baby: Chloramphenicol',
+ 'שיניים צבועות ורגישות לשמש: Tetracyclines',
+ 'כיב בושט: Tetracyclines (2 כוסות מים, לא לשכב 30 דקות)',
+ 'קרע בגיד: Quinolones',
+ 'פרכוסים: Imipenem (בעיקר בכליה פגועה)',
+ 'שמיעה, שיווי משקל וכליה: Aminoglycosides',
+ 'שלשול ו-Pseudomembranous colitis: Clindamycin (וכל אנטיביוטיקה)',
+ 'היפרקלמיה והמוליזה ב-G6PD: TMP-SMX',
+ 'טעם מתכתי: Metronidazole',
+ 'Jarisch-Herxheimer: אחרי הרס חיידקים בסיפיליס',
+ 'אנמיה אפלסטית: Chloramphenicol (נדיר)'
+]);
+h+='</div>';
+h+='<p class="note">* תוספות שלי מעבר לשקפים: כלל הדורות של הצפאלוספורינים, תפקיד Cilastatin, מתן איטי של Vancomycin, אי-ספיגה עם חלב וברזל, תגובת אלכוהול עם Metronidazole, פעילות Nitrofurantoin בשתן, עמודת החמצן בטבלת החיידקים, וכן ESBL עם Carbapenems, TMP-SMX ו-Stenotrophomonas, פניצילין בסיפיליס והאינטראקציה של TMP-SMX עם תרופות שמעלות אשלגן. מומלץ לבדוק מה מהן המרצה הדגישה.</p>';
+
+document.getElementById('w').innerHTML=h;
+</script>
+</body>
+</html>
