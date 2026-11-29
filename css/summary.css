@@ -37,6 +37,8 @@
 [data-system="sensory"]        { --a: #2d3a8c; --a-soft: #e3e6f7; --a-ink: #1f2a6b; --a-d: #a9b4ff; --a-soft-d: #232a52; --a-ink-d: #cdd3ff; }
 [data-system="sleep"]          { --a: #4a44b8; --a-soft: #e7e6fb; --a-ink: #38339a; --a-d: #908cf2; --a-soft-d: #1c1a3d; --a-ink-d: #cbc9fb; }
 [data-system="vital-signs"] { --a: #c0392b; --a-soft: #fbe4e1; --a-ink: #8a281d; --a-d: #ff9b8f; --a-soft-d: #401d19; --a-ink-d: #ffc9c0; }
+[data-system="iv-therapy"] { --a: #3b5ba5; --a-soft: #e2e8f5; --a-ink: #2a4380; --a-d: #8fa9e6; --a-soft-d: #1c2640; --a-ink-d: #b9c9f2; }
+[data-system="injections"] { --a: #7a4a8c; --a-soft: #eee4f2; --a-ink: #5c346c; --a-d: #c79ad9; --a-soft-d: #301f38; --a-ink-d: #e0c3ec; }
 [data-system="peripheral-iv"] { --a: #1d5fb4; --a-soft: #e0ecfa; --a-ink: #134783; --a-d: #8dbaf5; --a-soft-d: #162a45; --a-ink-d: #c3dbfa; }
 [data-system="infection-control"] { --a: #4d7c0f; --a-soft: #e9f2d9; --a-ink: #365a0a; --a-d: #a3d95b; --a-soft-d: #243314; --a-ink-d: #cfeea0; }
 [data-system="nursing-process"] { --a: #8e3aa6; --a-soft: #f1e3f6; --a-ink: #66297a; --a-d: #d79af0; --a-soft-d: #34203c; --a-ink-d: #ecc9f9; }
