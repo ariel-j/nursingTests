@@ -8,6 +8,8 @@
 [data-system="digestive"]      { --a: #5f6b1f; --a-soft: #eceedc; --a-ink: #474f17; --a-d: #bccb6c; --a-soft-d: #2a2e14; --a-ink-d: #d8e39e; }
 [data-system="endocrine"]      { --a: #a86a1e; --a-soft: #f4e9d6; --a-ink: #7e4e12; --a-d: #e8aa5c; --a-soft-d: #3a2a14; --a-ink-d: #f3cb93; }
 [data-system="excretory"]      { --a: #126e82; --a-soft: #dcedf0; --a-ink: #0c4e5c; --a-d: #5fc4d9; --a-soft-d: #12333a; --a-ink-d: #a2ddea; }
+[data-system="iv-therapy"]     { --a: #3b5ba5; --a-soft: #e2e8f5; --a-ink: #2a4380; --a-d: #8fa9e6; --a-soft-d: #1c2640; --a-ink-d: #b9c9f2; }
+[data-system="injections"]     { --a: #7a4a8c; --a-soft: #eee4f2; --a-ink: #5c346c; --a-d: #c79ad9; --a-soft-d: #301f38; --a-ink-d: #e0c3ec; }
 
 [data-system] { --accent: var(--a); --accent-soft: var(--a-soft); --accent-ink: var(--a-ink); }
 @media (prefers-color-scheme: dark) {
