@@ -74,18 +74,24 @@ export function isValidQuizId(id) {
 const isText = (v) => typeof v === 'string' && v.trim() !== '';
 const isPlainObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
 
-function unknownKeys(obj, allowed, where, errors) {
+function unknownKeys(obj, allowed, where, errors, strict) {
+  if (!strict) return;
   for (const key of Object.keys(obj)) {
     if (!allowed.has(key)) errors.push(`${where}: unknown field "${key}"`);
   }
 }
 
-/** Returns a list of human-readable problems; an empty list means the quiz is valid. */
-export function validateQuiz(quiz) {
+/**
+ * Returns a list of human-readable problems; an empty list means the quiz is valid.
+ * Strict (the default, used by the scripts and tests) rejects unknown fields to catch typos.
+ * The browser passes `{ strict: false }`: the engine only reads known fields, so a field added
+ * later must not break a page whose cached scripts are older than the data.
+ */
+export function validateQuiz(quiz, { strict = true } = {}) {
   const errors = [];
   if (!isPlainObject(quiz)) return ['quiz must be a JSON object'];
 
-  unknownKeys(quiz, QUIZ_KEYS, 'quiz', errors);
+  unknownKeys(quiz, QUIZ_KEYS, 'quiz', errors, strict);
   if (!isValidQuizId(quiz.id)) errors.push('quiz.id must be lowercase letters, digits and single hyphens');
   if (!isText(quiz.subject)) errors.push('quiz.subject must be a non-empty string');
   if (quiz.unit !== undefined && !isText(quiz.unit)) errors.push('quiz.unit must be a non-empty string');
@@ -106,7 +112,7 @@ export function validateQuiz(quiz) {
       errors.push(`${where}: must be an object`);
       return;
     }
-    unknownKeys(q, QUESTION_KEYS, where, errors);
+    unknownKeys(q, QUESTION_KEYS, where, errors, strict);
 
     if (!isText(q.id)) errors.push(`${where}: id must be a non-empty string`);
     else if (seenIds.has(q.id)) errors.push(`${where}: duplicate question id`);
@@ -130,7 +136,7 @@ export function validateQuiz(quiz) {
         errors.push(`${owhere}: must be an object`);
         return;
       }
-      unknownKeys(opt, OPTION_KEYS, owhere, errors);
+      unknownKeys(opt, OPTION_KEYS, owhere, errors, strict);
       if (!isText(opt.text)) {
         errors.push(`${owhere}: text must be a non-empty string`);
       } else {

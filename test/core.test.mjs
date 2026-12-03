@@ -586,3 +586,14 @@ test('recordServed counts times served and does not mutate its input', () => {
   assert.deepEqual(a, { seen: { q1: { times: 1, last: 10 }, q2: { times: 1, last: 10 } } });
   assert.deepEqual(b.seen, { q1: { times: 1, last: 10 }, q2: { times: 2, last: 20 } });
 });
+
+test('validateQuiz: non-strict mode ignores unknown fields but still checks the rest', () => {
+  const quiz = clone(fixture);
+  quiz.futureField = 1;
+  quiz.questions[0].extra = 'x';
+  quiz.questions[0].options[0].extra = 'x';
+  assert.ok(validateQuiz(quiz).some((e) => /unknown field/.test(e)));
+  assert.deepEqual(validateQuiz(quiz, { strict: false }), []);
+  quiz.questions[0].correct = 9;
+  assert.ok(validateQuiz(quiz, { strict: false }).some((e) => /correct must be/.test(e)));
+});
