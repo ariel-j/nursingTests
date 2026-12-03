@@ -21,10 +21,10 @@ async function fetchJson(url) {
 
 async function fetchQuiz(id) {
   const data = await fetchJson(`quizzes/${id}.json`);
-  const errors = validateQuiz(data);
+  const errors = validateQuiz(data, { strict: false });
   if (errors.length > 0) {
     console.error(`Invalid quiz file ${id}:`, errors);
-    throw new LoadError('קובץ הבוחן פגום. פרטים בקונסול.');
+    throw new LoadError(`קובץ הבוחן פגום (${id}: ${errors[0]}). פרטים בקונסול.`);
   }
   return data;
 }
