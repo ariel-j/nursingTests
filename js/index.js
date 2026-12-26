@@ -59,6 +59,8 @@ function renderSubject(subject) {
     const list = el('ul', 'quiz-list');
     list.append(...subject.quizzes.filter((q) => isValidQuizId(q.id)).map(renderQuiz));
     section.append(list);
+  } else if (subject.units.length === 0) {
+    section.append(el('p', 'muted soon', 'בקרוב'));
   }
   for (const unit of subject.units) {
     section.append(renderGroup(unit.name, unit.quizzes, 'h3'));
