@@ -1,0 +1,600 @@
+{
+  "topics": [
+    {
+      "id": "pharm-wards-1-t1",
+      "title": "משככי כאב שאינם אופיואידים",
+      "unit": "תרופות נפוצות במחלקה",
+      "cards": [
+        {
+          "id": "pharm-wards-1-c001",
+          "q": "Paracetamol: מנגנון",
+          "a": "מעכב יצירת פרוסטגלנדינים בעיקר ב-CNS"
+        },
+        {
+          "id": "pharm-wards-1-c002",
+          "q": "Paracetamol: מינון",
+          "a": "עד 4 גרם ביממה במבוגר, מכל התכשירים; פחות בסיכון כבדי"
+        },
+        {
+          "id": "pharm-wards-1-c003",
+          "q": "Paracetamol: אנטידוט",
+          "a": "N-acetylcysteine"
+        },
+        {
+          "id": "pharm-wards-1-c007",
+          "q": "Ibuprofen: מנגנון",
+          "a": "NSAID: מעכב הפיך של COX-1 ו-COX-2"
+        },
+        {
+          "id": "pharm-wards-1-c008",
+          "q": "Ibuprofen: היריון",
+          "a": "אסור בשליש השלישי; להימנע כבר משבוע 20"
+        },
+        {
+          "id": "pharm-wards-1-c009",
+          "q": "Ibuprofen: סימני דימום",
+          "a": "צואה שחורה, ירידת Hb"
+        },
+        {
+          "id": "pharm-wards-1-c100",
+          "q": "N-acetylcysteine: מנגנון",
+          "a": "מחדש מאגרי גלוטתיון ומנטרל NAPQI"
+        },
+        {
+          "id": "pharm-wards-1-c101",
+          "q": "N-acetylcysteine: חלון מיטבי",
+          "a": "8 השעות הראשונות"
+        }
+      ]
+    },
+    {
+      "id": "pharm-wards-1-t2",
+      "title": "אופיואידים",
+      "unit": "תרופות נפוצות במחלקה",
+      "cards": [
+        {
+          "id": "pharm-wards-1-c004",
+          "q": "Tramadol: מנגנון",
+          "a": "אגוניסט חלש לקולטני מיו ומעכב ספיגה חוזרת של סרוטונין ונוראדרנלין"
+        },
+        {
+          "id": "pharm-wards-1-c005",
+          "q": "Tramadol: ת\"ל מסוכנת בשילוב עם SSRI",
+          "a": "תסמונת סרוטונין"
+        },
+        {
+          "id": "pharm-wards-1-c006",
+          "q": "Tramadol: ק\"א לפי גיל",
+          "a": "מתחת ל-12, ומתחת ל-18 לאחר כריתת שקדים או אדנואיד"
+        },
+        {
+          "id": "pharm-wards-1-c010",
+          "q": "Percocet: מרכיבים",
+          "a": "Oxycodone + Paracetamol"
+        },
+        {
+          "id": "pharm-wards-1-c011",
+          "q": "Percocet: מעקב מיוחד",
+          "a": "סך הפרצטמול היומי מכל התכשירים"
+        },
+        {
+          "id": "pharm-wards-1-c012",
+          "q": "Morphine: מנגנון",
+          "a": "אגוניסט לקולטני מיו במוח ובחוט השדרה"
+        },
+        {
+          "id": "pharm-wards-1-c013",
+          "q": "Morphine: מתי לא לתת",
+          "a": "נשימה מתחת ל-12 בדקה או ישנוניות חריגה: לדווח לרופא"
+        },
+        {
+          "id": "pharm-wards-1-c014",
+          "q": "Morphine: אישונים",
+          "a": "כיווץ אישונים"
+        },
+        {
+          "id": "pharm-wards-1-c015",
+          "q": "Targin: תפקיד הנלוקסון",
+          "a": "להפחית עצירות מהאופיואיד"
+        },
+        {
+          "id": "pharm-wards-1-c016",
+          "q": "Targin: אופן מתן",
+          "a": "לבלוע שלם: לא לחצות, לכתוש או ללעוס"
+        },
+        {
+          "id": "pharm-wards-1-c098",
+          "q": "Naloxone: מנגנון",
+          "a": "אנטגוניסט תחרותי לקולטנים אופיואידיים"
+        },
+        {
+          "id": "pharm-wards-1-c099",
+          "q": "Naloxone: משך פעולה",
+          "a": "30–90 דקות: הדיכוי הנשימתי עלול לחזור"
+        }
+      ]
+    },
+    {
+      "id": "pharm-wards-1-t3",
+      "title": "מערכת העיכול",
+      "unit": "תרופות נפוצות במחלקה",
+      "cards": [
+        {
+          "id": "pharm-wards-1-c017",
+          "q": "Omeprazole: מנגנון",
+          "a": "חוסם בלתי הפיך של משאבת המימן (PPI)"
+        },
+        {
+          "id": "pharm-wards-1-c018",
+          "q": "Omeprazole: טיפול ממושך",
+          "a": "חסר מגנזיום ו-B12, שברים, C. difficile"
+        },
+        {
+          "id": "pharm-wards-1-c019",
+          "q": "Omeprazole: שילוב להימנע ממנו",
+          "a": "Clopidogrel"
+        },
+        {
+          "id": "pharm-wards-1-c030",
+          "q": "Metoclopramide: מנגנון",
+          "a": "חוסם D2 במרכז ההקאה ומגביר התרוקנות קיבה"
+        },
+        {
+          "id": "pharm-wards-1-c031",
+          "q": "Metoclopramide: תופעות נוירולוגיות",
+          "a": "אקסטרה-פירמידליות ודיסקינזיה מאוחרת"
+        },
+        {
+          "id": "pharm-wards-1-c032",
+          "q": "Metoclopramide: משך טיפול",
+          "a": "להימנע מטיפול מעל 12 שבועות"
+        }
+      ]
+    },
+    {
+      "id": "pharm-wards-1-t4",
+      "title": "סטרואידים",
+      "unit": "תרופות נפוצות במחלקה",
+      "cards": [
+        {
+          "id": "pharm-wards-1-c020",
+          "q": "Prednisone: הפסקת טיפול ממושך",
+          "a": "בהדרגה בלבד: סכנת אס\"ק אדרנל"
+        },
+        {
+          "id": "pharm-wards-1-c021",
+          "q": "Prednisone: אלקטרוליטים וסוכר",
+          "a": "היפרגליקמיה, היפוקלמיה"
+        },
+        {
+          "id": "pharm-wards-1-c022",
+          "q": "Prednisone: תזמון",
+          "a": "בבוקר עם אוכל"
+        },
+        {
+          "id": "pharm-wards-1-c023",
+          "q": "Dexamethasone: התוויה אופיינית",
+          "a": "בצקת מוחית סביב גידול"
+        },
+        {
+          "id": "pharm-wards-1-c024",
+          "q": "Dexamethasone: הבדל מפרדניזון",
+          "a": "פחות אגירת נתרן"
+        }
+      ]
+    },
+    {
+      "id": "pharm-wards-1-t5",
+      "title": "דרכי הנשימה",
+      "unit": "תרופות נפוצות במחלקה",
+      "cards": [
+        {
+          "id": "pharm-wards-1-c025",
+          "q": "Ipratropium Bromide: מנגנון",
+          "a": "אנטיכולינרגי: חוסם קולטנים מוסקריניים בסימפונות"
+        },
+        {
+          "id": "pharm-wards-1-c026",
+          "q": "Ipratropium Bromide: זהירות",
+          "a": "גלאוקומה צרת זווית, הגדלת ערמונית, אצירת שתן"
+        },
+        {
+          "id": "pharm-wards-1-c027",
+          "q": "Salbutamol: מנגנון",
+          "a": "אגוניסט בטא-2 קצר טווח"
+        },
+        {
+          "id": "pharm-wards-1-c028",
+          "q": "Salbutamol: תופעות לוואי",
+          "a": "רעד, טכיקרדיה, היפוקלמיה"
+        },
+        {
+          "id": "pharm-wards-1-c029",
+          "q": "Salbutamol: התוויה שאינה נשימתית",
+          "a": "טיפול חירום בהיפרקלמיה"
+        }
+      ]
+    },
+    {
+      "id": "pharm-wards-1-t6",
+      "title": "מערכת העצבים ונפש",
+      "unit": "תרופות נפוצות במחלקה",
+      "cards": [
+        {
+          "id": "pharm-wards-1-c033",
+          "q": "Oxazepam: מנגנון",
+          "a": "בנזודיאזפין: מגביר את השפעת GABA"
+        },
+        {
+          "id": "pharm-wards-1-c034",
+          "q": "Oxazepam: אנטידוט",
+          "a": "Flumazenil"
+        },
+        {
+          "id": "pharm-wards-1-c035",
+          "q": "Phenytoin: רמה טיפולית",
+          "a": "10–20 מק\"ג/מ\"ל, לתקן לפי אלבומין"
+        },
+        {
+          "id": "pharm-wards-1-c036",
+          "q": "Phenytoin: נוזל למתן IV",
+          "a": "NaCl 0.9% בלבד, עד 50 מ\"ג/דקה"
+        },
+        {
+          "id": "pharm-wards-1-c037",
+          "q": "Phenytoin: חניכיים",
+          "a": "שגשוג חניכיים"
+        },
+        {
+          "id": "pharm-wards-1-c071",
+          "q": "Citalopram: מנגנון",
+          "a": "SSRI"
+        },
+        {
+          "id": "pharm-wards-1-c072",
+          "q": "Citalopram: ECG",
+          "a": "הארכת QT"
+        },
+        {
+          "id": "pharm-wards-1-c073",
+          "q": "Citalopram: מינון מרבי",
+          "a": "40 מ\"ג ליום; מעל גיל 60: 20 מ\"ג"
+        }
+      ]
+    },
+    {
+      "id": "pharm-wards-1-t7",
+      "title": "ACE, ARB וחוסמי אלפא",
+      "unit": "תרופות נפוצות במחלקה",
+      "cards": [
+        {
+          "id": "pharm-wards-1-c038",
+          "q": "Captopril: מנגנון",
+          "a": "מעכב ACE: פחות אנגיוטנסין 2 ופחות אלדוסטרון"
+        },
+        {
+          "id": "pharm-wards-1-c039",
+          "q": "Captopril: תזמון",
+          "a": "כשעה לפני האוכל"
+        },
+        {
+          "id": "pharm-wards-1-c040",
+          "q": "Captopril: מצב חירום",
+          "a": "אנגיואדמה: נפיחות בפנים, בלשון או בגרון"
+        },
+        {
+          "id": "pharm-wards-1-c041",
+          "q": "Enalapril: פרמקוקינטיקה",
+          "a": "פרו-דראג ההופך בכבד ל-Enalaprilat"
+        },
+        {
+          "id": "pharm-wards-1-c042",
+          "q": "Enalapril: היריון",
+          "a": "ק\"א"
+        },
+        {
+          "id": "pharm-wards-1-c043",
+          "q": "Losartan Potassium: מנגנון",
+          "a": "חוסם קולטן AT1"
+        },
+        {
+          "id": "pharm-wards-1-c044",
+          "q": "Losartan Potassium: למה פחות שיעול",
+          "a": "אינו מעכב פירוק ברדיקינין"
+        },
+        {
+          "id": "pharm-wards-1-c050",
+          "q": "Doxazosin: מנגנון",
+          "a": "חוסם אלפא-1"
+        },
+        {
+          "id": "pharm-wards-1-c051",
+          "q": "Doxazosin: מנה ראשונה",
+          "a": "לפני השינה, בשל תת-ל\"ד תנוחתי"
+        }
+      ]
+    },
+    {
+      "id": "pharm-wards-1-t8",
+      "title": "חוסמי סידן וחוסמי בטא",
+      "unit": "תרופות נפוצות במחלקה",
+      "cards": [
+        {
+          "id": "pharm-wards-1-c045",
+          "q": "Verapamil: תופעת לוואי בולטת",
+          "a": "עצירות"
+        },
+        {
+          "id": "pharm-wards-1-c046",
+          "q": "Verapamil: שילוב אסור",
+          "a": "חוסם בטא IV"
+        },
+        {
+          "id": "pharm-wards-1-c047",
+          "q": "Verapamil: מזון להימנע ממנו",
+          "a": "אשכוליות"
+        },
+        {
+          "id": "pharm-wards-1-c048",
+          "q": "Diltiazem: מנגנון",
+          "a": "חוסם תעלות סידן L בלב ובכלי הדם"
+        },
+        {
+          "id": "pharm-wards-1-c049",
+          "q": "Diltiazem: מעקב לפני מתן",
+          "a": "לחץ דם ודופק"
+        },
+        {
+          "id": "pharm-wards-1-c052",
+          "q": "Propranolol: מנגנון",
+          "a": "חוסם בטא לא סלקטיבי"
+        },
+        {
+          "id": "pharm-wards-1-c053",
+          "q": "Propranolol: ק\"א נשימתית",
+          "a": "אסתמה"
+        },
+        {
+          "id": "pharm-wards-1-c054",
+          "q": "Propranolol: היפוגליקמיה",
+          "a": "עלול להסוות טכיקרדיה"
+        },
+        {
+          "id": "pharm-wards-1-c055",
+          "q": "Atenolol: מנגנון",
+          "a": "חוסם בטא-1 סלקטיבי"
+        },
+        {
+          "id": "pharm-wards-1-c056",
+          "q": "Atenolol: דרך פינוי",
+          "a": "כליה: לעקוב אחר תפ' כליה"
+        },
+        {
+          "id": "pharm-wards-1-c057",
+          "q": "Bisoprolol: אי ספיקת לב",
+          "a": "מתאים לכרונית יציבה; אסור בחריפה או לא מאוזנת"
+        },
+        {
+          "id": "pharm-wards-1-c058",
+          "q": "Bisoprolol: מעקב באס\"ק לב",
+          "a": "משקל, בצקות, קוצר נשימה"
+        }
+      ]
+    },
+    {
+      "id": "pharm-wards-1-t9",
+      "title": "משתנים ואשלגן",
+      "unit": "תרופות נפוצות במחלקה",
+      "cards": [
+        {
+          "id": "pharm-wards-1-c059",
+          "q": "Furosemide: מנגנון",
+          "a": "משתן לולאה: חוסם Na-K-2Cl בלולאת הנלה"
+        },
+        {
+          "id": "pharm-wards-1-c060",
+          "q": "Furosemide: אלקטרוליטים",
+          "a": "היפוקלמיה, היפונתרמיה, היפומגנזמיה"
+        },
+        {
+          "id": "pharm-wards-1-c061",
+          "q": "Furosemide: מתן IV מהיר",
+          "a": "סיכון לפגיעה בשמיעה"
+        },
+        {
+          "id": "pharm-wards-1-c062",
+          "q": "Spironolactone: מנגנון",
+          "a": "אנטגוניסט לאלדוסטרון, אוגר אשלגן"
+        },
+        {
+          "id": "pharm-wards-1-c063",
+          "q": "Spironolactone: תופעה הורמונלית",
+          "a": "גינקומסטיה"
+        },
+        {
+          "id": "pharm-wards-1-c074",
+          "q": "Potassium: ערך תקין",
+          "a": "כ-3.5–5.0 mEq/L"
+        },
+        {
+          "id": "pharm-wards-1-c075",
+          "q": "Potassium: מתן IV",
+          "a": "לעולם לא בדחיפה ולא ללא דילול"
+        }
+      ]
+    },
+    {
+      "id": "pharm-wards-1-t10",
+      "title": "דיגוקסין והפרעות קצב",
+      "unit": "תרופות נפוצות במחלקה",
+      "cards": [
+        {
+          "id": "pharm-wards-1-c064",
+          "q": "Digoxin: מנגנון",
+          "a": "מעכב Na+/K+ ATPase"
+        },
+        {
+          "id": "pharm-wards-1-c065",
+          "q": "Digoxin: לפני מתן",
+          "a": "דופק אפיקלי דקה מלאה; מתחת ל-60 לא לתת ולדווח"
+        },
+        {
+          "id": "pharm-wards-1-c066",
+          "q": "Digoxin: גורם לרעילות",
+          "a": "היפוקלמיה"
+        },
+        {
+          "id": "pharm-wards-1-c067",
+          "q": "Digoxin: אנטידוט",
+          "a": "Digoxin immune Fab"
+        },
+        {
+          "id": "pharm-wards-1-c068",
+          "q": "Amiodarone: מנגנון",
+          "a": "קבוצה III: חוסם תעלות אשלגן"
+        },
+        {
+          "id": "pharm-wards-1-c069",
+          "q": "Amiodarone: רעילות איברים",
+          "a": "ריאות, כבד, תריס"
+        },
+        {
+          "id": "pharm-wards-1-c070",
+          "q": "Amiodarone: אינטראקציות",
+          "a": "מעלה רמות Digoxin ו-INR"
+        }
+      ]
+    },
+    {
+      "id": "pharm-wards-1-t11",
+      "title": "סוכרת",
+      "unit": "תרופות נפוצות במחלקה",
+      "cards": [
+        {
+          "id": "pharm-wards-1-c076",
+          "q": "Metformin: מנגנון",
+          "a": "מפחית ייצור גלוקוז בכבד ומשפר רגישות לאינסולין"
+        },
+        {
+          "id": "pharm-wards-1-c077",
+          "q": "Metformin: ק\"א כלייתית",
+          "a": "eGFR מתחת ל-30"
+        },
+        {
+          "id": "pharm-wards-1-c078",
+          "q": "Metformin: ת\"ל נדירה ומסוכנת",
+          "a": "חמצת לקטית"
+        },
+        {
+          "id": "pharm-wards-1-c079",
+          "q": "Insulin Aspart / Lispro: תזמון פעולה",
+          "a": "תחילה 10–20 דקות, שיא 1–3 שעות, משך 3–5 שעות"
+        },
+        {
+          "id": "pharm-wards-1-c080",
+          "q": "Insulin Aspart / Lispro: היפוגליקמיה בהכרה",
+          "a": "15 גרם פחמימה מהירה ובדיקה חוזרת אחרי 15 דקות"
+        },
+        {
+          "id": "pharm-wards-1-c081",
+          "q": "Lantus (Glargine): פרופיל פעולה",
+          "a": "כ-24 שעות ללא שיא בולט"
+        },
+        {
+          "id": "pharm-wards-1-c082",
+          "q": "Lantus (Glargine): איסורים",
+          "a": "לא לערבב עם אינסולין אחר, לא לתת IV"
+        }
+      ]
+    },
+    {
+      "id": "pharm-wards-1-t12",
+      "title": "אנטיביוטיקה",
+      "unit": "תרופות נפוצות במחלקה",
+      "cards": [
+        {
+          "id": "pharm-wards-1-c083",
+          "q": "Gentamicin: מנגנון",
+          "a": "נקשר ל-30S ומשבש ייצור חלבון"
+        },
+        {
+          "id": "pharm-wards-1-c084",
+          "q": "Gentamicin: רעילויות",
+          "a": "כליות ושמיעה"
+        },
+        {
+          "id": "pharm-wards-1-c085",
+          "q": "Cefuroxime: דור",
+          "a": "צפלוספורין דור 2"
+        },
+        {
+          "id": "pharm-wards-1-c086",
+          "q": "Cefuroxime: לפני מנה ראשונה",
+          "a": "בירור אלרגיה ותרביות"
+        },
+        {
+          "id": "pharm-wards-1-c087",
+          "q": "Cefazolin: מנגנון",
+          "a": "מעכב בניית דופן התא"
+        },
+        {
+          "id": "pharm-wards-1-c088",
+          "q": "Cefazolin: שימוש אופייני",
+          "a": "מניעה לפני ניתוח"
+        }
+      ]
+    },
+    {
+      "id": "pharm-wards-1-t13",
+      "title": "נוגדי קרישה וטסיות",
+      "unit": "תרופות נפוצות במחלקה",
+      "cards": [
+        {
+          "id": "pharm-wards-1-c089",
+          "q": "Acetylsalicylic acid: מנגנון",
+          "a": "מעכב COX-1 בטסיות באופן בלתי הפיך"
+        },
+        {
+          "id": "pharm-wards-1-c090",
+          "q": "Acetylsalicylic acid: ילדים",
+          "a": "ק\"א במחלה נגיפית: תסמונת ריי"
+        },
+        {
+          "id": "pharm-wards-1-c091",
+          "q": "Acetylsalicylic acid: סימן הרעלה",
+          "a": "טינטון"
+        },
+        {
+          "id": "pharm-wards-1-c092",
+          "q": "Warfarin: מנגנון",
+          "a": "מעכב מחזור ויטמין K (גורמים 2, 7, 9, 10)"
+        },
+        {
+          "id": "pharm-wards-1-c093",
+          "q": "Warfarin: יעד INR",
+          "a": "2–3 ברוב המצבים; 2.5–3.5 בחלק מהמסתמים המכניים"
+        },
+        {
+          "id": "pharm-wards-1-c094",
+          "q": "Warfarin: אנטידוט",
+          "a": "ויטמין K; בדימום קשה גם PCC"
+        },
+        {
+          "id": "pharm-wards-1-c095",
+          "q": "Enoxaparin: מנגנון",
+          "a": "LMWH: מעכב בעיקר פקטור Xa"
+        },
+        {
+          "id": "pharm-wards-1-c096",
+          "q": "Enoxaparin: הזרקה",
+          "a": "SC בבטן, לא לעסות"
+        },
+        {
+          "id": "pharm-wards-1-c097",
+          "q": "Enoxaparin: אנטידוט",
+          "a": "Protamine (נטרול חלקי)"
+        }
+      ]
+    }
+  ]
+}

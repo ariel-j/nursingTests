@@ -412,6 +412,13 @@ export const SUMMARIES = [
     title: 'הזרקות: תוך‑עורי, תת‑עורי ותוך‑שרירי',
     blurb: 'שלוש שכבות, עקרונות IM, ארבעת אתרי ההזרקה וסיבוכים.',
   },
+  {
+    subject: 'pre-wards',
+    unit: 'תרופות נפוצות במחלקה',
+    id: 'pharm-wards-1',
+    title: 'תרופות נפוצות במחלקה',
+    blurb: 'מנגנון, שימוש, תופעות לוואי, התוויות נגד ודגשים סיעודיים.',
+  },
 ];
 
 /** The summaries of one subject, in list order. */
